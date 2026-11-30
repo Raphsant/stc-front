@@ -155,6 +155,8 @@ async function createInstead() {
             <div class="bc-value">
               <span class="bc-amount">{{ couponValue(c) }}</span>
               <span class="bc-sub">{{ couponDuration(c) }}</span>
+              <!-- Shown where the Vence column does not fit. -->
+              <span v-if="c.redeemBy" class="bc-sub bc-exp-inline">Vence {{ formatBillingDate(c.redeemBy) }}</span>
             </div>
 
             <div class="bc-uses">
@@ -239,6 +241,7 @@ async function createInstead() {
 .bc-code { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
 .bc-warn { color: var(--red); flex-shrink: 0; }
 .bc-sub { display: block; font-size: 11.5px; color: var(--faint); margin-top: 3px; }
+.bc-exp-inline { display: none; }
 .bc-amount { display: block; font-size: 13.5px; font-weight: 600; color: var(--text); }
 .bc-uses { font-size: 13px; color: var(--text); }
 .bc-text { font-size: 12.5px; color: var(--dim); }
@@ -269,6 +272,7 @@ async function createInstead() {
   .bc-grid { grid-template-columns: minmax(150px, 1.5fr) 110px 80px minmax(110px, 1fr) 90px; }
   .bc-table.editable .bc-grid { grid-template-columns: minmax(150px, 1.5fr) 110px 80px minmax(110px, 1fr) 90px 72px; }
   .bc-col-exp { display: none; }
+  .bc-exp-inline { display: block; }
 }
 @container (max-width: 640px) {
   .bc-thead { display: none; }

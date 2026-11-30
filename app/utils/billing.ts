@@ -209,3 +209,48 @@ export function variantMonths(p: { kind?: string; interval?: string | null; inte
     if (p.kind !== 'recurring' || !p.interval || !MONTHS[p.interval]) return null
     return MONTHS[p.interval]! * (p.intervalCount || 1)
 }
+
+// ── Cupones (códigos de descuento de stc-billing) ───────────────────────────
+
+/** Same rule as stc-billing's couponCreateSchema, checked after lowercasing. */
+export const COUPON_CODE = /^[a-z0-9][a-z0-9_-]{1,39}$/
+
+/** "20 %" or "10,00 US$": what the code takes off. */
+export function couponValue(c: any): string {
+    if (c?.percentOff != null) return `${c.percentOff} %`
+    return formatMoney(c?.amountOff, c?.currency || 'USD')
+}
+
+/** For how many payments of a subscription the discount applies. */
+export function couponDuration(c: any): string {
+    if (c?.duration === 'forever') return 'Siempre'
+    if (c?.duration === 'repeating') return c.durationMonths === 1 ? '1 mes' : `${c.durationMonths} meses`
+    return 'Primer pago'
+}
+
+/**
+ * Whether a buyer could use the code right now. stc-billing decides at checkout;
+ * this mirrors its order of checks so the list says why a code stopped working.
+ */
+export function couponStatus(c: any, now: Date = new Date()): StatusMeta {
+    if (!c?.active) return { label: 'Apagado', tone: 'outline' }
+    if (c.redeemBy && new Date(c.redeemBy).getTime() <= now.getTime()) return { label: 'Vencido', tone: 'gold' }
+    if (c.maxRedemptions != null && c.timesRedeemed >= c.maxRedemptions) return { label: 'Agotado', tone: 'gold' }
+    return { label: 'Activo', tone: 'green' }
+}
+
+/** "2026-12-31" (a date input) → the last second of that day here, as ISO. null when empty or invalid. */
+export function endOfDayIso(day: string): string | null {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(day)
+    if (!m) return null
+    const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 23, 59, 59)
+    return Number.isNaN(d.getTime()) ? null : d.toISOString()
+}
+
+/** ISO date → "2026-12-31" in local time, for prefilling a date input. */
+export function isoToDayInput(iso?: string | null): string {
+    if (!iso) return ''
+    const d = new Date(iso)
+    const pad = (n: number) => String(n).padStart(2, '0')
+    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}

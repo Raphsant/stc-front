@@ -107,7 +107,7 @@ describe('labels', () => {
         expect(sourceLabel('direct')).toBe('Directo')
         expect(sourceLabel('(none)')).toBe('Sin dato')
         expect(sourceLabel('(no order)')).toBe('Sin compra iniciada')
-        expect(sourceLabel('affiliate:aff_7')).toBe('Afiliado aff_7')
+        expect(sourceLabel('affiliate:juan')).toBe('Afiliado JUAN')
         expect(sourceLabel('youtube')).toBe('youtube')
     })
 

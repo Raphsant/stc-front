@@ -71,7 +71,7 @@ const exportHref = computed(() => `/api/billing/metrics/export?report=signups&fr
     </section>
 
     <p class="bm-foot">
-      {{ asOfLabel(data?.as_of) }}. La fuente es el primer contacto (30 días): un afiliado, si lo hay; si no la UTM; si no el sitio que lo envió; si no, directo.
+      {{ asOfLabel(data?.as_of) }}. La fuente es el afiliado al que se le acreditó la compra, si lo hay; si no, el primer contacto (30 días): la UTM, o el sitio que lo envió, o directo.
       Los miembros importados de Payments AI no son altas.
     </p>
   </template>

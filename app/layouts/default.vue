@@ -25,6 +25,7 @@ const navItems = computed(() => [
   { label: 'Órdenes',    icon: 'i-lucide-receipt',          to: '/billing/orders' },
   { label: 'Productos',  icon: 'i-lucide-package',          to: '/billing/products' },
   { label: 'Cupones',    icon: 'i-lucide-ticket-percent',   to: '/billing/coupons' },
+  { label: 'Afiliados',  icon: 'i-lucide-handshake',        to: '/billing/affiliates' },
   { label: 'Seguimientos', icon: 'i-lucide-clipboard-check', to: '/journal/follow-ups' },
   { label: 'Logs',       icon: 'i-lucide-file-text',        to: '/logs' },
   { label: 'Bot Status', icon: 'i-lucide-radio',            to: '/status' },

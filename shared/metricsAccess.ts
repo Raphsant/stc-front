@@ -18,6 +18,7 @@ export type MetricsReport =
     | 'failed-payments-open'
     | 'signups'
     | 'reconciliation'
+    | 'affiliates'
 
 /** The scope a report needs at all. */
 export const REPORT_SCOPE: Record<MetricsReport, MetricScope> = {
@@ -25,6 +26,8 @@ export const REPORT_SCOPE: Record<MetricsReport, MetricScope> = {
     churn: 'metrics:counts',
     'failed-payments': 'metrics:counts',
     signups: 'metrics:counts',
+    // clicks, buyers and orders for everyone; revenue, commission and payouts need metrics:money
+    affiliates: 'metrics:counts',
     // nothing but dollars
     mrr: 'metrics:money',
     revenue: 'metrics:money',
@@ -35,7 +38,7 @@ export const REPORT_SCOPE: Record<MetricsReport, MetricScope> = {
 }
 
 /** Reports that have something left to show once the dollars are taken out. */
-const COUNTS_ONLY_VIEW: ReadonlySet<MetricsReport> = new Set(['summary', 'churn', 'failed-payments', 'failed-payments-open', 'signups'])
+const COUNTS_ONLY_VIEW: ReadonlySet<MetricsReport> = new Set(['summary', 'churn', 'failed-payments', 'failed-payments-open', 'signups', 'affiliates'])
 
 export function canSeeReport(user: unknown, report: MetricsReport): boolean {
     return hasScope(user, REPORT_SCOPE[report])
@@ -52,6 +55,7 @@ export const EXPORT_REPORTS: Record<string, MetricsReport> = {
     'failed-payments-open': 'failed-payments-open',
     signups: 'signups',
     reconciliation: 'reconciliation',
+    affiliates: 'affiliates',
 }
 
 /**
@@ -118,9 +122,58 @@ export function countsView(report: MetricsReport, data: any): Record<string, unk
                     groups: list(data?.accounts?.groups, ['key', 'created', 'paid', 'conversionRate']),
                 },
             }
+        case 'affiliates':
+            return {
+                ...pick(data, ['from', 'to']),
+                totals: pick(data?.totals, ['clicks', 'buyers', 'orders']),
+                affiliates: (Array.isArray(data?.affiliates) ? data.affiliates : []).map(affiliateCounts),
+            }
         default:
             return null
     }
+}
+
+const AFFILIATE_CUSTOMER = ['id', 'discordId', 'username', 'email', 'fullName'] as const
+const AFFILIATE_DISCOUNT = ['couponId', 'percentOff', 'amountOff', 'currency', 'duration', 'durationMonths', 'timesRedeemed'] as const
+/** A coupon as the Cupones page already shows it to every staff member. */
+const COUPON = ['id', 'code', 'name', 'percentOff', 'amountOff', 'currency', 'duration', 'durationMonths', 'maxRedemptions', 'timesRedeemed', 'redeemBy', 'stripeCouponId', 'syncError', 'active', 'serviceIds', 'createdAt'] as const
+
+/** One affiliate's line without dollars: who, their code and discount, and how many clicks, buyers and orders. */
+function affiliateCounts(row: any): Record<string, unknown> {
+    return {
+        ...pick(row, ['id', 'code', 'active', 'createdAt', 'clicks', 'buyers', 'orders']),
+        customer: pick(row?.customer, AFFILIATE_CUSTOMER),
+        discount: row?.discount ? pick(row.discount, AFFILIATE_DISCOUNT) : null,
+        lifetime: pick(row?.lifetime, ['buyers', 'orders']),
+    }
+}
+
+/**
+ * One affiliate (stc-billing GET /affiliates/:id) for a staff member: all of it
+ * with metrics:money; without, no commission rate, rate history or payouts.
+ */
+export function affiliateFor(user: unknown, affiliate: any): Record<string, unknown> {
+    if (hasScope(user, 'metrics:money')) return affiliate
+    return {
+        ...pick(affiliate, ['id', 'code', 'active', 'link', 'createdAt', 'updatedAt']),
+        customer: pick(affiliate?.customer, AFFILIATE_CUSTOMER),
+        coupon: affiliate?.coupon ? pick(affiliate.coupon, COUPON) : null,
+        redacted: true,
+    }
+}
+
+/**
+ * The orders credited to an affiliate. An order's own amounts are what the
+ * Órdenes page shows every staff member; what it has collected in all and the
+ * commission on it are the affiliate's earnings, and need metrics:money.
+ */
+export function affiliateOrdersFor(user: unknown, orders: unknown): Array<Record<string, unknown>> {
+    const rows = Array.isArray(orders) ? orders : []
+    if (hasScope(user, 'metrics:money')) return rows
+    return rows.map((o) => ({
+        ...pick(o, ['id', 'status', 'subtotal', 'discount', 'total', 'currency', 'paidAt', 'createdAt', 'kind', 'productName', 'variant', 'payments']),
+        customer: pick(o?.customer, ['id', 'discordId', 'username', 'email']),
+    }))
 }
 
 export interface MetricsAnswer<T = any> {

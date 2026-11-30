@@ -254,3 +254,38 @@ export function isoToDayInput(iso?: string | null): string {
     const pad = (n: number) => String(n).padStart(2, '0')
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 }
+
+// ── Afiliados ───────────────────────────────────────────────────────────────
+
+/** A commission in basis points as a percent: 1000 → "10 %", 1250 → "12,5 %". */
+export function bpsLabel(bps: number | null | undefined): string {
+    if (bps == null) return '—'
+    return `${(bps / 100).toLocaleString('es', { maximumFractionDigits: 2 })} %`
+}
+
+/** 1250 → "12.5", for prefilling the percent input. */
+export function bpsToInput(bps: number | null | undefined): string {
+    if (bps == null) return ''
+    return String(bps / 100)
+}
+
+/**
+ * "10", "12.5" or "12,5" → basis points (1000, 1250). null when it is not a
+ * percent from 0 to 100 with at most two decimals. Parsed as text: no float maths.
+ */
+export function percentToBps(value: string | null | undefined): number | null {
+    const m = /^(\d{1,3})(?:[.,](\d{1,2}))?$/.exec(String(value ?? '').trim())
+    if (!m) return null
+    const bps = Number(m[1]) * 100 + Number((m[2] ?? '').padEnd(2, '0'))
+    return bps <= 10_000 ? bps : null
+}
+
+/** "20 % · Primer pago", or "Solo rastreo" for a code without a discount. */
+export function affiliateDiscountLabel(d: any): string {
+    return d ? `${couponValue(d)} · ${couponDuration(d)}` : 'Solo rastreo'
+}
+
+/** Buyers per click, as a rate; null when there were no clicks to divide by. */
+export function clickConversion(buyers: number | null | undefined, clicks: number | null | undefined): number | null {
+    return clicks ? (buyers ?? 0) / clicks : null
+}

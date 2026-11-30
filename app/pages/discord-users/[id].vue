@@ -642,6 +642,15 @@ function initial(name?: string) {
               </svg>
               Contactar en Discord
             </a>
+            <!-- Gives the member an affiliate code, or opens the one they have (needs a billing account). -->
+            <NuxtLink
+              v-if="(session?.user as any)?.role === 'superadmin'"
+              :to="`/billing/affiliates/new?discordId=${user._id}`"
+              class="stc-btn sm" style="margin-left:8px"
+            >
+              <UIcon name="i-lucide-handshake" class="w-3.5 h-3.5" />
+              Código de afiliado
+            </NuxtLink>
           </div>
         </div>
       </section>

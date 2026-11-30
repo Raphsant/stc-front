@@ -151,7 +151,8 @@ export function sourceLabel(key: string): string {
     if (key === 'direct') return 'Directo'
     if (key === '(none)') return 'Sin dato'
     if (key === '(no order)') return 'Sin compra iniciada'
-    if (key.startsWith('affiliate:')) return `Afiliado ${key.slice('affiliate:'.length)}`
+    // stc-billing names an affiliate by their code
+    if (key.startsWith('affiliate:')) return `Afiliado ${key.slice('affiliate:'.length).toUpperCase()}`
     return key
 }
 

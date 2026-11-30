@@ -33,7 +33,7 @@ describe('who sees which report', () => {
 
     it('keeps support out of the reports that are nothing but dollars, and out of reconciliation', () => {
         const reports = Object.keys(REPORT_SCOPE) as MetricsReport[]
-        expect(reports.filter((r) => canSeeReport(SUPPORT, r)).sort()).toEqual(['churn', 'failed-payments', 'failed-payments-open', 'signups', 'summary'])
+        expect(reports.filter((r) => canSeeReport(SUPPORT, r)).sort()).toEqual(['affiliates', 'churn', 'failed-payments', 'failed-payments-open', 'signups', 'summary'])
         expect(reports.filter((r) => canSeeReport(null, r))).toEqual([])
     })
 })

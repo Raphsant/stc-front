@@ -94,8 +94,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       <!-- Nav label -->
       <div class="stc-eyebrow" style="padding:0 12px; margin:2px 0 9px">Menú</div>
 
-      <!-- Nav items -->
-      <nav class="flex flex-col" style="gap:2px">
+      <!-- Nav items: the list scrolls by itself, so the user card below always stays in view -->
+      <nav class="stc-nav-scroll flex flex-col flex-1 min-h-0 overflow-y-auto" style="gap:2px">
         <NuxtLink
           v-for="item in navItems"
           :key="item.label"
@@ -109,7 +109,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
       </nav>
 
       <!-- User card -->
-      <div class="mt-auto" style="padding-top:14px">
+      <div class="flex-shrink-0" style="padding-top:14px">
         <div class="stc-user-card">
           <div class="stc-user-av">{{ userInitial }}</div>
           <div class="flex-1 min-w-0" style="line-height:1.25">
@@ -260,6 +260,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 </template>
 
 <style scoped>
+.stc-nav-scroll { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
 .stc-fade-enter-active, .stc-fade-leave-active { transition: opacity .2s; }
 .stc-fade-enter-from, .stc-fade-leave-to { opacity: 0; }
 .stc-sheet-enter-active, .stc-sheet-leave-active { transition: transform .26s cubic-bezier(.2,.8,.2,1); }

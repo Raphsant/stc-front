@@ -7,6 +7,9 @@ export interface ProductFormValue {
   tags: string[]
   grantsDiscord: boolean
   discordRoleId: string
+  /** The product opens a course in stc-video (its slug there). */
+  opensCourse: boolean
+  videoCourseSlug: string
 }
 
 const form = defineModel<ProductFormValue>({ required: true })
@@ -38,6 +41,7 @@ const problem = computed(() => {
   if (!f.name.trim()) return 'Escribe el nombre del producto.'
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(f.slug)) return 'El slug solo puede tener minúsculas, números y guiones.'
   if (f.grantsDiscord && !/^\d{15,21}$/.test(f.discordRoleId.trim())) return 'El ID del rol de Discord son 15 a 21 dígitos.'
+  if (f.opensCourse && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(f.videoCourseSlug.trim())) return 'El slug del curso solo puede tener minúsculas, números y guiones.'
   return null
 })
 defineExpose({ problem })
@@ -89,7 +93,7 @@ defineExpose({ problem })
       <span class="pf-hint">
         <template v-if="kindLocked">El tipo no se puede cambiar porque el producto ya tiene variantes.</template>
         <template v-else-if="form.kind === 'recurring'">Se renueva sola. Variantes: 1, 3, 6 o 12 meses.</template>
-        <template v-else>Para eventos: un solo precio y N días de acceso. Todavía no se puede comprar en el checkout.</template>
+        <template v-else>Para eventos y cursos: un solo precio, con N días de acceso o de por vida.</template>
       </span>
     </div>
 
@@ -121,6 +125,31 @@ defineExpose({ problem })
         :disabled="disabled"
       >
     </div>
+
+    <div class="pf-field">
+      <label class="pf-check">
+        <input v-model="form.opensCourse" type="checkbox" :disabled="disabled">
+        <span>
+          <b>Abre un curso en la plataforma de video</b>
+          <small>
+            {{ form.kind === 'recurring'
+              ? 'Quien compra puede ver el curso mientras la suscripción esté pagada.'
+              : 'Quien compra puede ver el curso desde el pago, durante los días de acceso o de por vida.' }}
+          </small>
+        </span>
+      </label>
+      <template v-if="form.opensCourse">
+        <input
+          v-model="form.videoCourseSlug"
+          class="stc-input stc-mono pf-role"
+          maxlength="80"
+          placeholder="Slug del curso, p. ej. curso-principal"
+          aria-label="Slug del curso en la plataforma de video"
+          :disabled="disabled"
+        >
+        <span class="pf-hint pf-sub">Tiene que ser igual al slug del curso creado en la plataforma de video (Admin → Cursos).</span>
+      </template>
+    </div>
   </div>
 </template>
 
@@ -142,4 +171,5 @@ defineExpose({ problem })
 .pf-check b { display: block; font-size: 13.5px; font-weight: 600; color: var(--text); }
 .pf-check small { display: block; font-size: 12px; color: var(--dim); margin-top: 2px; }
 .pf-role { max-width: 360px; margin-left: 26px; width: calc(100% - 26px); }
+.pf-sub { margin-left: 26px; }
 </style>

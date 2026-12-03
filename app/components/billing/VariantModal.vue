@@ -22,6 +22,7 @@ const customCount = ref(2)
 const amountText = ref('')
 const nickname = ref('')
 const days = ref(30)
+const lifetime = ref(false)
 const publishNow = ref(false)
 const saving = ref(false)
 
@@ -33,6 +34,7 @@ watch(open, (v) => {
   amountText.value = ''
   nickname.value = ''
   days.value = 30
+  lifetime.value = false
   publishNow.value = false
 })
 
@@ -69,7 +71,7 @@ const duplicate = computed(() =>
 const problem = computed(() => {
   if (!amount.value) return 'Escribe el monto en dólares, por ejemplo 237.60.'
   if (recurring.value && (interval.value.count < 1 || interval.value.count > 36)) return 'La duración va de 1 a 36.'
-  if (!recurring.value && !(Number.isInteger(days.value) && days.value >= 1 && days.value <= 3650)) return 'Los días de acceso van de 1 a 3650.'
+  if (!recurring.value && !lifetime.value && !(Number.isInteger(days.value) && days.value >= 1 && days.value <= 3650)) return 'Los días de acceso van de 1 a 3650.'
   return null
 })
 
@@ -86,6 +88,8 @@ async function save() {
     if (recurring.value) {
       body.interval = interval.value.interval
       body.intervalCount = interval.value.count
+    } else if (lifetime.value) {
+      body.lifetime = true
     } else {
       body.accessDurationDays = Number(days.value)
     }
@@ -140,10 +144,14 @@ async function save() {
 
         <template v-else>
           <label class="vm-field">
-            <span class="vm-label">Días de acceso <small>contados desde el pago; luego se quita el rol</small></span>
+            <span class="vm-label">Días de acceso <small>contados desde el pago; luego se quita el acceso</small></span>
             <span class="vm-custom">
-              <input v-model.number="days" type="number" min="1" max="3650" class="stc-input vm-num"> días
+              <input v-model.number="days" type="number" min="1" max="3650" class="stc-input vm-num" :disabled="lifetime"> días
             </span>
+          </label>
+          <label class="vm-check">
+            <input v-model="lifetime" type="checkbox">
+            Acceso de por vida <small>(no caduca)</small>
           </label>
         </template>
 
@@ -164,7 +172,7 @@ async function save() {
         </label>
 
         <label class="vm-field">
-          <span class="vm-label">Nombre visible <small>opcional; si no, «{{ recurring ? variantLabel({ kind: 'recurring', interval: interval.interval, intervalCount: interval.count }) : `${days} días` }}»</small></span>
+          <span class="vm-label">Nombre visible <small>opcional; si no, «{{ recurring ? variantLabel({ kind: 'recurring', interval: interval.interval, intervalCount: interval.count }) : lifetime ? 'De por vida' : `${days} días` }}»</small></span>
           <input v-model="nickname" class="stc-input" maxlength="80">
         </label>
 

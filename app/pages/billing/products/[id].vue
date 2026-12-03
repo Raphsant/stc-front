@@ -73,7 +73,7 @@ async function remove() {
 
 // ── Detalles (formulario) ──────────────────────────────────────────────────
 
-const form = ref<ProductFormValue>({ name: '', slug: '', description: '', kind: 'recurring', tags: [], grantsDiscord: false, discordRoleId: '' })
+const form = ref<ProductFormValue>({ name: '', slug: '', description: '', kind: 'recurring', tags: [], grantsDiscord: false, discordRoleId: '', opensCourse: false, videoCourseSlug: '' })
 const formRef = ref<{ problem: string | null } | null>(null)
 
 function fromProduct(v: any): ProductFormValue {
@@ -85,6 +85,8 @@ function fromProduct(v: any): ProductFormValue {
     tags: [...(v.tags ?? [])],
     grantsDiscord: !!v.discordRoleId,
     discordRoleId: v.discordRoleId ?? '',
+    opensCourse: !!v.videoCourseSlug,
+    videoCourseSlug: v.videoCourseSlug ?? '',
   }
 }
 watch(p, (v) => { if (v) form.value = fromProduct(v) }, { immediate: true })
@@ -99,6 +101,8 @@ const changes = computed(() => {
   if (f.tags.join(',') !== (p.value.tags ?? []).join(',')) out.tags = f.tags
   const role = f.grantsDiscord ? f.discordRoleId.trim() : null
   if (role !== (p.value.discordRoleId ?? null)) out.discordRoleId = role
+  const course = f.opensCourse ? f.videoCourseSlug.trim() : null
+  if (course !== (p.value.videoCourseSlug ?? null)) out.videoCourseSlug = course
   return out
 })
 const dirty = computed(() => Object.keys(changes.value).length > 0)
@@ -119,21 +123,26 @@ const replacing = ref<any | null>(null)
 const replaceText = ref('')
 const replaceAmount = computed(() => parseMoneyInput(replaceText.value))
 const replaceDays = ref<number | null>(null)
+const replaceLifetime = ref(false)
 const replaceOpen = computed({ get: () => !!replacing.value, set: (v) => { if (!v) replacing.value = null } })
 function openReplace(v: any) {
   replacing.value = v
   replaceText.value = centsToInput(v.amount)
   replaceDays.value = v.accessDurationDays ?? null
+  replaceLifetime.value = v.kind === 'one_time' && !v.accessDurationDays
 }
 const replaceDaysValid = computed(() =>
-  replacing.value?.kind !== 'one_time' || (Number.isInteger(replaceDays.value) && replaceDays.value! >= 1 && replaceDays.value! <= 3650))
+  replacing.value?.kind !== 'one_time' || replaceLifetime.value || (Number.isInteger(replaceDays.value) && replaceDays.value! >= 1 && replaceDays.value! <= 3650))
 /** What actually changes; empty when nothing does. */
 const replaceBody = computed(() => {
   const v = replacing.value
   if (!v || !replaceAmount.value || !replaceDaysValid.value) return null
-  const body: Record<string, number> = {}
+  const body: Record<string, number | boolean> = {}
   if (replaceAmount.value !== v.amount) body.amount = replaceAmount.value
-  if (v.kind === 'one_time' && replaceDays.value !== v.accessDurationDays) body.accessDurationDays = replaceDays.value!
+  if (v.kind === 'one_time') {
+    if (replaceLifetime.value) { if (v.accessDurationDays) body.lifetime = true }
+    else if (replaceDays.value !== v.accessDurationDays) body.accessDurationDays = replaceDays.value!
+  }
   return Object.keys(body).length ? body : null
 })
 async function doReplace() {
@@ -240,6 +249,10 @@ function replacedBy(v: any) {
               <span class="pd-discord"><UIcon name="i-lucide-message-circle" class="w-3.5 h-3.5" /> Rol <span class="stc-mono">{{ p.discordRoleId }}</span></span>
             </template>
             <template v-else><span>·</span><span>Sin acceso a Discord</span></template>
+            <template v-if="p.videoCourseSlug">
+              <span>·</span>
+              <span class="pd-discord"><UIcon name="i-lucide-graduation-cap" class="w-3.5 h-3.5" /> Curso <span class="stc-mono">{{ p.videoCourseSlug }}</span></span>
+            </template>
           </div>
         </div>
         <div v-if="editable" class="pd-actions">
@@ -275,10 +288,6 @@ function replacedBy(v: any) {
       <div v-else-if="!p.active" class="pd-note">
         <UIcon name="i-lucide-pencil-ruler" class="w-4 h-4" />
         <span><b>Borrador.</b> Los clientes no lo ven. Ya está en Stripe, así que puedes revisarlo allí antes de publicar.</span>
-      </div>
-      <div v-if="p.kind === 'one_time' && !archived" class="pd-note">
-        <UIcon name="i-lucide-info" class="w-4 h-4" />
-        <span>El checkout de pago único todavía no existe: este producto se muestra como «Próximamente» aunque esté publicado.</span>
       </div>
 
       <!-- Variantes -->
@@ -411,7 +420,7 @@ function replacedBy(v: any) {
               Se crea un precio nuevo para las compras nuevas.
               <template v-if="replacing.active">Sale a la venta en lugar del actual.</template>
               <template v-else>Queda como borrador, igual que el actual.</template>
-              Quienes ya compraron conservan los <b>{{ replacing.accessDurationDays ?? '∞' }} días</b> que pagaron.
+              Quienes ya compraron conservan <b>{{ replacing.accessDurationDays ? `los ${replacing.accessDurationDays} días` : 'el acceso de por vida' }}</b> que pagaron.
             </p>
             <p v-else class="pm-p">
               Stripe no permite editar un precio, así que se crea uno nuevo de
@@ -429,7 +438,11 @@ function replacedBy(v: any) {
             </label>
             <label v-if="oneTime" class="pm-field">
               <span class="pm-label">Días de acceso <small>contados desde el pago</small></span>
-              <input v-model.number="replaceDays" type="number" min="1" max="3650" class="stc-input stc-mono" style="max-width:140px">
+              <input v-model.number="replaceDays" type="number" min="1" max="3650" class="stc-input stc-mono" style="max-width:140px" :disabled="replaceLifetime">
+            </label>
+            <label v-if="oneTime" class="pm-life">
+              <input v-model="replaceLifetime" type="checkbox">
+              Acceso de por vida
             </label>
             <p v-if="replaceText && !replaceAmount" class="pm-err">Escribe el monto en dólares, por ejemplo 237.60.</p>
             <p v-else-if="!replaceDaysValid" class="pm-err">Los días de acceso van de 1 a 3650.</p>
@@ -635,6 +648,8 @@ function replacedBy(v: any) {
 .pm-label { font-size: 12px; font-weight: 600; color: var(--text); }
 .pm-label small { font-weight: 400; color: var(--faint); margin-left: 4px; }
 .pm-hint { font-size: 12px; color: var(--faint); }
+.pm-life { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); cursor: pointer; }
+.pm-life input { width: 15px; height: 15px; accent-color: var(--gold); }
 .pm-err { font-size: 12.5px; color: var(--red); }
 .pm-foot { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 </style>

@@ -131,6 +131,7 @@ function hasSyncError(p: any) {
           <div class="bp-kind">
             <span class="stc-badge" :class="statusMeta(PRODUCT_KIND, p.kind).tone">{{ statusMeta(PRODUCT_KIND, p.kind).label }}</span>
             <UIcon v-if="p.discordRoleId" name="i-lucide-message-circle" class="w-3.5 h-3.5 bp-discord" title="Da acceso a Discord" />
+            <UIcon v-if="p.videoCourseSlug" name="i-lucide-graduation-cap" class="w-3.5 h-3.5 bp-discord" title="Abre un curso en la plataforma de video" />
           </div>
           <div class="bp-variants">{{ summary(p) }}</div>
           <div class="bp-col-subs bp-subs stc-mono">{{ p.activeSubscriptions }}</div>

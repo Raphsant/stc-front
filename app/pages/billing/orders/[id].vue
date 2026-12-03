@@ -291,9 +291,10 @@ async function copy(text: string) {
             </div>
             <dl v-if="d.entitlement" class="od-kv">
               <div><dt>Desde</dt><dd>{{ formatBillingDate(d.entitlement.startsAt) }}</dd></div>
-              <div><dt>Hasta</dt><dd>{{ d.entitlement.endsAt ? formatBillingDate(d.entitlement.endsAt) : 'Mientras siga pagando' }}</dd></div>
+              <div><dt>Hasta</dt><dd>{{ d.entitlement.endsAt ? formatBillingDate(d.entitlement.endsAt) : d.price?.kind === 'one_time' ? 'De por vida' : 'Mientras siga pagando' }}</dd></div>
               <div v-if="d.entitlement.revokedReason"><dt>Motivo</dt><dd>{{ d.entitlement.revokedReason }}</dd></div>
               <div><dt>Rol de Discord</dt><dd class="stc-mono">{{ d.service.discordRoleId || 'Sin rol' }}</dd></div>
+              <div v-if="d.service.videoCourseSlug"><dt>Curso</dt><dd class="stc-mono">{{ d.service.videoCourseSlug }}</dd></div>
             </dl>
             <div v-else class="stc-empty" style="padding:24px 20px">
               <p>Esta orden no ha dado acceso todavía.</p>

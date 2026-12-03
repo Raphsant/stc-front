@@ -8,7 +8,7 @@ const canEdit = computed(() => (session.value?.user as any)?.role === 'superadmi
 const toast = useToast()
 
 const form = ref<ProductFormValue>({
-  name: '', slug: '', description: '', kind: 'recurring', tags: [], grantsDiscord: true, discordRoleId: '',
+  name: '', slug: '', description: '', kind: 'recurring', tags: [], grantsDiscord: true, discordRoleId: '', opensCourse: false, videoCourseSlug: '',
 })
 const formRef = ref<{ problem: string | null } | null>(null)
 const saving = ref(false)
@@ -18,11 +18,12 @@ const saving = ref(false)
 const oneTime = computed(() => form.value.kind === 'one_time')
 const amountText = ref('')
 const days = ref<number>(7)
+const lifetime = ref(false)
 const amount = computed(() => parseMoneyInput(amountText.value))
 const priceProblem = computed(() => {
   if (!oneTime.value) return null
   if (!amount.value) return 'Escribe el precio en dólares, por ejemplo 49.00.'
-  if (!Number.isInteger(days.value) || days.value < 1 || days.value > 3650) return 'Los días de acceso van de 1 a 3650.'
+  if (!lifetime.value && (!Number.isInteger(days.value) || days.value < 1 || days.value > 3650)) return 'Los días de acceso van de 1 a 3650.'
   return null
 })
 const problem = computed(() => formRef.value?.problem || priceProblem.value)
@@ -42,6 +43,7 @@ async function create() {
         kind: f.kind,
         tags: f.tags,
         discordRoleId: f.grantsDiscord ? f.discordRoleId.trim() : null,
+        videoCourseSlug: f.opensCourse ? f.videoCourseSlug.trim() : null,
         active: false,
       },
     })
@@ -50,7 +52,12 @@ async function create() {
       try {
         const price = await $fetch<any>(`/api/billing/products/${result.service.id}/variants`, {
           method: 'POST',
-          body: { amount: amount.value, currency: 'USD', accessDurationDays: days.value, active: false },
+          body: {
+            amount: amount.value,
+            currency: 'USD',
+            ...(lifetime.value ? { lifetime: true } : { accessDurationDays: days.value }),
+            active: false,
+          },
         })
         issue = issue || syncProblems(price.sync)
       } catch (e: any) {
@@ -104,10 +111,14 @@ async function create() {
           <span class="np-label">Precio (USD)</span>
           <span class="np-amount">$ <input v-model="amountText" class="stc-input stc-mono" inputmode="decimal" placeholder="49.00" :disabled="saving"></span>
         </label>
-        <label class="np-field">
-          <span class="np-label">Días de acceso <small>desde el pago; luego se quita el rol</small></span>
-          <span class="np-amount"><input v-model.number="days" type="number" min="1" max="3650" class="stc-input stc-mono" :disabled="saving"> días</span>
-        </label>
+        <div class="np-field">
+          <label class="np-label" for="np-days">Días de acceso <small>desde el pago; luego se quita el acceso</small></label>
+          <span class="np-amount"><input id="np-days" v-model.number="days" type="number" min="1" max="3650" class="stc-input stc-mono" :disabled="saving || lifetime"> días</span>
+          <label class="np-life">
+            <input v-model="lifetime" type="checkbox" :disabled="saving">
+            Acceso de por vida
+          </label>
+        </div>
       </div>
       <div class="np-foot">
         <span v-if="problem && form.name" class="np-err">{{ problem }}</span>
@@ -131,5 +142,7 @@ async function create() {
 .np-label small { font-weight: 400; color: var(--faint); margin-left: 6px; }
 .np-amount { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--dim); }
 .np-amount .stc-input { max-width: 160px; }
+.np-life { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); cursor: pointer; }
+.np-life input { width: 15px; height: 15px; accent-color: var(--gold); }
 .np-err { font-size: 12.5px; color: var(--red); margin-right: auto; }
 </style>

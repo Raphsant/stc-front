@@ -10,6 +10,8 @@ export interface ProductFormValue {
   /** The product opens a course in stc-video (its slug there). */
   opensCourse: boolean
   videoCourseSlug: string
+  /** Only used when kind is one_time. */
+  event: EventFormValue
 }
 
 const form = defineModel<ProductFormValue>({ required: true })
@@ -20,7 +22,12 @@ const props = defineProps<{
   kindLocked?: boolean
   disabled?: boolean
   suggestions?: string[]
+  /** Active coupons, to pick the one whose price the website shows next to the list price. */
+  coupons?: { id: string; code: string; name: string | null; percentOff: number | null; amountOff: number | null }[]
 }>()
+
+const couponText = (c: NonNullable<typeof props.coupons>[number]) =>
+  `${c.code}${c.name ? ` · ${c.name}` : ''} (${c.percentOff != null ? `${c.percentOff}%` : `$${((c.amountOff ?? 0) / 100).toFixed(2)}`} de descuento)`
 
 const uid = useId()
 const slugTouched = ref(false)
@@ -42,7 +49,7 @@ const problem = computed(() => {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(f.slug)) return 'El slug solo puede tener minúsculas, números y guiones.'
   if (f.grantsDiscord && !/^\d{15,21}$/.test(f.discordRoleId.trim())) return 'El ID del rol de Discord son 15 a 21 dígitos.'
   if (f.opensCourse && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(f.videoCourseSlug.trim())) return 'El slug del curso solo puede tener minúsculas, números y guiones.'
-  return null
+  return eventProblem(f.kind, f.event)
 })
 defineExpose({ problem })
 </script>
@@ -95,6 +102,64 @@ defineExpose({ problem })
         <template v-else-if="form.kind === 'recurring'">Se renueva sola. Variantes: 1, 3, 6 o 12 meses.</template>
         <template v-else>Para eventos y cursos: un solo precio, con N días de acceso o de por vida.</template>
       </span>
+    </div>
+
+    <div v-if="form.kind === 'one_time'" class="pf-field">
+      <label class="pf-check">
+        <input v-model="form.event.isEvent" type="checkbox" :disabled="disabled">
+        <span>
+          <b>Es un evento presencial</b>
+          <small>Aparece en la página de eventos de la web cuando el producto está publicado.</small>
+        </span>
+      </label>
+      <div v-if="form.event.isEvent" class="pf-event">
+        <div class="pf-row two">
+          <label class="pf-field">
+            <span class="pf-label">Fecha</span>
+            <input v-model="form.event.date" type="date" class="stc-input" :disabled="disabled">
+          </label>
+          <label class="pf-field">
+            <span class="pf-label">Ciudad</span>
+            <input v-model="form.event.city" class="stc-input" maxlength="80" placeholder="Madrid" :disabled="disabled">
+          </label>
+        </div>
+        <label class="pf-field">
+          <span class="pf-label">Ubicación</span>
+          <input v-model="form.event.venue" class="stc-input" maxlength="200" placeholder="Hotel Vincci Soho · Calle del Prado, 18, Madrid" :disabled="disabled">
+        </label>
+        <label class="pf-field">
+          <span class="pf-label">Horario</span>
+          <input v-model="form.event.schedule" class="stc-input" maxlength="120" placeholder="13:30 - 22:00 h (hora de España)" :disabled="disabled">
+        </label>
+        <label class="pf-field">
+          <span class="pf-label">Imagen <small>dirección https de la foto de la tarjeta</small></span>
+          <input v-model="form.event.imageUrl" class="stc-input stc-mono" maxlength="500" placeholder="https://…" :disabled="disabled">
+        </label>
+        <div class="pf-row two">
+          <label class="pf-field">
+            <span class="pf-label">Precio con cupón <small>se muestra junto al precio general</small></span>
+            <select v-model="form.event.couponId" class="stc-input" :disabled="disabled">
+              <option value="">Ninguno</option>
+              <option v-for="c in coupons ?? []" :key="c.id" :value="c.id">{{ couponText(c) }}</option>
+              <option v-if="form.event.couponId && !(coupons ?? []).some((c) => c.id === form.event.couponId)" :value="form.event.couponId">
+                Cupón actual (inactivo o no disponible)
+              </option>
+            </select>
+          </label>
+          <label v-if="form.event.couponId" class="pf-field">
+            <span class="pf-label">Etiqueta de ese precio</span>
+            <input v-model="form.event.couponLabel" class="stc-input" maxlength="40" placeholder="Clientes SageTrader" :disabled="disabled">
+          </label>
+        </div>
+        <span v-if="form.event.couponId" class="pf-hint">La web muestra solo la etiqueta y el precio resultante, nunca el código.</span>
+        <label class="pf-check">
+          <input v-model="form.event.soldOut" type="checkbox" :disabled="disabled">
+          <span>
+            <b>Entradas agotadas</b>
+            <small>La web muestra «Sold Out» y el checkout deja de venderlo.</small>
+          </span>
+        </label>
+      </div>
     </div>
 
     <div class="pf-field">
@@ -155,6 +220,7 @@ defineExpose({ problem })
 
 <style scoped>
 .pf { display: flex; flex-direction: column; gap: 18px; }
+.pf-event { display: flex; flex-direction: column; gap: 14px; margin-left: 26px; padding: 14px; border: 1px dashed var(--line-2); border-radius: 10px; }
 .pf-row.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 640px) { .pf-row.two { grid-template-columns: minmax(0, 1fr); } }
 .pf-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }

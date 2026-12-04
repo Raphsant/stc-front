@@ -8,7 +8,7 @@ const canEdit = computed(() => (session.value?.user as any)?.role === 'superadmi
 const toast = useToast()
 
 const form = ref<ProductFormValue>({
-  name: '', slug: '', description: '', kind: 'recurring', tags: [], grantsDiscord: true, discordRoleId: '', opensCourse: false, videoCourseSlug: '',
+  name: '', slug: '', description: '', kind: 'recurring', tags: [], grantsDiscord: true, discordRoleId: '', opensCourse: false, videoCourseSlug: '', event: emptyEventForm(),
 })
 const formRef = ref<{ problem: string | null } | null>(null)
 const saving = ref(false)
@@ -28,6 +28,9 @@ const priceProblem = computed(() => {
 })
 const problem = computed(() => formRef.value?.problem || priceProblem.value)
 const { data: tagSuggestions } = useFetch<string[]>('/api/billing/products/tags', { default: () => [] })
+// Active coupons, for the event's «Precio con cupón».
+const { data: couponList } = useFetch<{ coupons: any[] }>('/api/billing/coupons', { default: () => ({ coupons: [] }) })
+const coupons = computed(() => (couponList.value?.coupons ?? []).filter((c) => c.active))
 
 async function create() {
   if (problem.value || saving.value) return
@@ -44,6 +47,7 @@ async function create() {
         tags: f.tags,
         discordRoleId: f.grantsDiscord ? f.discordRoleId.trim() : null,
         videoCourseSlug: f.opensCourse ? f.videoCourseSlug.trim() : null,
+        event: eventPayload(f.kind, f.event),
         active: false,
       },
     })
@@ -105,7 +109,7 @@ async function create() {
     </section>
 
     <form v-else class="stc-panel np-p" @submit.prevent="create">
-      <BillingProductForm ref="formRef" v-model="form" mode="create" :suggestions="tagSuggestions" :disabled="saving" />
+      <BillingProductForm ref="formRef" v-model="form" mode="create" :suggestions="tagSuggestions" :coupons="coupons" :disabled="saving" />
       <div v-if="oneTime" class="np-price">
         <label class="np-field">
           <span class="np-label">Precio (USD)</span>

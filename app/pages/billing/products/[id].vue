@@ -73,7 +73,10 @@ async function remove() {
 
 // ── Detalles (formulario) ──────────────────────────────────────────────────
 
-const form = ref<ProductFormValue>({ name: '', slug: '', description: '', kind: 'recurring', tags: [], grantsDiscord: false, discordRoleId: '', opensCourse: false, videoCourseSlug: '' })
+const form = ref<ProductFormValue>({ name: '', slug: '', description: '', kind: 'recurring', tags: [], grantsDiscord: false, discordRoleId: '', opensCourse: false, videoCourseSlug: '', event: emptyEventForm() })
+// Active coupons, for the event's «Precio con cupón».
+const { data: couponList } = useFetch<{ coupons: any[] }>('/api/billing/coupons', { default: () => ({ coupons: [] }) })
+const coupons = computed(() => (couponList.value?.coupons ?? []).filter((c) => c.active))
 const formRef = ref<{ problem: string | null } | null>(null)
 
 function fromProduct(v: any): ProductFormValue {
@@ -87,6 +90,7 @@ function fromProduct(v: any): ProductFormValue {
     discordRoleId: v.discordRoleId ?? '',
     opensCourse: !!v.videoCourseSlug,
     videoCourseSlug: v.videoCourseSlug ?? '',
+    event: eventFormOf(v.event),
   }
 }
 watch(p, (v) => { if (v) form.value = fromProduct(v) }, { immediate: true })
@@ -103,6 +107,9 @@ const changes = computed(() => {
   if (role !== (p.value.discordRoleId ?? null)) out.discordRoleId = role
   const course = f.opensCourse ? f.videoCourseSlug.trim() : null
   if (course !== (p.value.videoCourseSlug ?? null)) out.videoCourseSlug = course
+  // Compared as the form would send it, so an untouched event is not a change.
+  const event = eventPayload(f.kind, f.event)
+  if (JSON.stringify(event) !== JSON.stringify(eventPayload(p.value.kind, eventFormOf(p.value.event)))) out.event = event
   return out
 })
 const dirty = computed(() => Object.keys(changes.value).length > 0)
@@ -394,7 +401,7 @@ function replacedBy(v: any) {
         <div class="pd-form">
           <BillingProductForm
             ref="formRef" v-model="form" mode="edit"
-            :kind-locked="variants.length > 0" :suggestions="tagSuggestions" :disabled="!editable || busy === 'details'"
+            :kind-locked="variants.length > 0" :suggestions="tagSuggestions" :coupons="coupons" :disabled="!editable || busy === 'details'"
           />
         </div>
         <div v-if="editable" class="pd-foot">

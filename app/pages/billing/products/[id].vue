@@ -73,7 +73,8 @@ async function remove() {
 
 // ── Detalles (formulario) ──────────────────────────────────────────────────
 
-const form = ref<ProductFormValue>({ name: '', slug: '', description: '', kind: 'recurring', tags: [], grantsDiscord: false, discordRoleId: '' })
+const form = ref<ProductFormValue>({ name: '', slug: '', description: '', kind: 'recurring', tags: [], grantsDiscord: false, discordRoleId: '', event: emptyEventForm() })
+const { data: coupons } = useFetch<any[]>('/api/billing/coupons', { default: () => [] })
 const formRef = ref<{ problem: string | null } | null>(null)
 
 function fromProduct(v: any): ProductFormValue {
@@ -85,6 +86,7 @@ function fromProduct(v: any): ProductFormValue {
     tags: [...(v.tags ?? [])],
     grantsDiscord: !!v.discordRoleId,
     discordRoleId: v.discordRoleId ?? '',
+    event: eventFormOf(v.event),
   }
 }
 watch(p, (v) => { if (v) form.value = fromProduct(v) }, { immediate: true })
@@ -99,6 +101,9 @@ const changes = computed(() => {
   if (f.tags.join(',') !== (p.value.tags ?? []).join(',')) out.tags = f.tags
   const role = f.grantsDiscord ? f.discordRoleId.trim() : null
   if (role !== (p.value.discordRoleId ?? null)) out.discordRoleId = role
+  // Compared as the form would send it, so an untouched event is not a change.
+  const event = eventPayload(f.kind, f.event)
+  if (JSON.stringify(event) !== JSON.stringify(eventPayload(p.value.kind, eventFormOf(p.value.event)))) out.event = event
   return out
 })
 const dirty = computed(() => Object.keys(changes.value).length > 0)
@@ -385,7 +390,7 @@ function replacedBy(v: any) {
         <div class="pd-form">
           <BillingProductForm
             ref="formRef" v-model="form" mode="edit"
-            :kind-locked="variants.length > 0" :suggestions="tagSuggestions" :disabled="!editable || busy === 'details'"
+            :kind-locked="variants.length > 0" :suggestions="tagSuggestions" :coupons="coupons" :disabled="!editable || busy === 'details'"
           />
         </div>
         <div v-if="editable" class="pd-foot">

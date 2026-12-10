@@ -40,4 +40,11 @@ describe('auth middleware', () => {
         for (const p of ['/api/auth/register', '/api/auth/login', '/dashboard']) await middleware(at(p))
         expect(requireUserSession).not.toHaveBeenCalled()
     })
+
+    it('lets stc-billing reach the ingest endpoint (it checks its own key) but nothing else under notifications', async () => {
+        await middleware(at('/api/notifications/ingest'))
+        expect(requireUserSession).not.toHaveBeenCalled()
+        for (const p of ['/api/notifications', '/api/notifications/summary', '/api/notifications/read']) await middleware(at(p))
+        expect(requireUserSession).toHaveBeenCalledTimes(3)
+    })
 })

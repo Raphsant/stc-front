@@ -18,6 +18,21 @@ export interface NotificationInput {
 
 export type StoreResult = 'created' | 'duplicate' | { rejected: string }
 
+// Dedupe relies on the unique index on dedupeKey. Mongoose builds it in the
+// background on first deploy; writing before it exists could store duplicates
+// that then stop the index from being created, so the first write waits for it.
+// Mongoose caches a failed init() for good, so a retry builds the indexes itself.
+let indexesReady: Promise<unknown> | null = null
+function ensureIndexes() {
+    indexesReady ??= StaffNotification.init()
+        .catch(() => StaffNotification.createIndexes())
+        .catch((e: unknown) => {
+            indexesReady = null
+            throw e
+        })
+    return indexesReady
+}
+
 /** Validates and stores one notification; the same dedupeKey is stored once. */
 export async function storeNotification(input: NotificationInput): Promise<StoreResult> {
     if (!isKind(input.kind)) return { rejected: 'unknown kind' }
@@ -26,6 +41,7 @@ export async function storeNotification(input: NotificationInput): Promise<Store
 
     const occurredAt = input.occurredAt ?? new Date()
     const severity = severityOf(input.kind, parsed.payload)
+    await ensureIndexes()
     let res
     try {
         res = await StaffNotification.updateOne(
@@ -65,10 +81,19 @@ export async function emitNotification(input: NotificationInput): Promise<void> 
     }
 }
 
-/** Removes a notification that no longer applies (e.g. a deletion request withdrawn). */
+/** Removes a notification that no longer applies, by its key. */
 export async function dismissNotification(dedupeKey: string): Promise<void> {
     try {
         await StaffNotification.deleteOne({ dedupeKey })
+    } catch (e: any) {
+        console.error(`[notifications] dismiss failed: ${e?.message ?? e}`)
+    }
+}
+
+/** Removes every deletion-request notification of a bitácora entry (unmarked or deleted). */
+export async function dismissJournalDeletion(entryId: string): Promise<void> {
+    try {
+        await StaffNotification.deleteMany({ kind: 'journal.deletion_requested', 'payload.entryId': entryId })
     } catch (e: any) {
         console.error(`[notifications] dismiss failed: ${e?.message ?? e}`)
     }

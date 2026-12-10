@@ -79,6 +79,79 @@ describe('bitácora deletion requests', () => {
         expect(await StaffNotification.countDocuments()).toBe(0)
     })
 
+    // The notification is written after the mark is saved; these run the other
+    // request inside that gap.
+    async function duringNotificationWrite(other: () => Promise<void>) {
+        const original = StaffNotification.updateOne.bind(StaffNotification)
+        vi.spyOn(StaffNotification, 'updateOne').mockImplementationOnce(async (...args: any[]) => {
+            await other()
+            return original(...args)
+        })
+    }
+
+    it('does not leave an alert when the entry is unmarked while the mark is being notified', async () => {
+        await duringNotificationWrite(async () => {
+            getUserSession.mockResolvedValueOnce({ user: owner })
+            await patch({})
+        })
+        getUserSession.mockResolvedValueOnce({ user: staff })
+        await patch({})
+        vi.restoreAllMocks()
+        expect((await Bitacora.findById(entryId).lean()).markedForDeletion).toBe(false)
+        expect(await StaffNotification.countDocuments()).toBe(0)
+    })
+
+    it('does not leave an alert when the entry is deleted while the mark is being notified', async () => {
+        await duringNotificationWrite(async () => { await del({}) })
+        await patch({})
+        vi.restoreAllMocks()
+        expect(await StaffNotification.countDocuments()).toBe(0)
+    })
+
+    it('keeps the newer mark when the entry is unmarked and marked again meanwhile', async () => {
+        await duringNotificationWrite(async () => {
+            getUserSession.mockResolvedValueOnce({ user: owner })
+            await patch({}) // unmark the first mark
+            await new Promise(r => setTimeout(r, 2))
+            getUserSession.mockResolvedValueOnce({ user: owner })
+            await patch({}) // mark again, by someone else
+        })
+        getUserSession.mockResolvedValueOnce({ user: staff })
+        await patch({})
+        vi.restoreAllMocks()
+        const all = await StaffNotification.find().lean()
+        expect(all).toHaveLength(1)
+        expect(all[0].payload.markedBy).toBe('raph')
+    })
+
+    it('does not remove a newer mark\'s alert when an older mark is withdrawn', async () => {
+        await patch({}) // mark t1 (maria)
+        const original = StaffNotification.deleteOne.bind(StaffNotification)
+        // A new mark lands between the unmark's save and its withdrawal.
+        vi.spyOn(StaffNotification, 'deleteOne').mockImplementationOnce(async (...args: any[]) => {
+            await new Promise(r => setTimeout(r, 2))
+            getUserSession.mockResolvedValueOnce({ user: owner })
+            await patch({})
+            return original(...args)
+        })
+        await patch({}) // unmark t1
+        vi.restoreAllMocks()
+        const all = await StaffNotification.find().lean()
+        expect(all).toHaveLength(1)
+        expect(all[0].payload.markedBy).toBe('raph')
+        expect((await Bitacora.findById(entryId).lean()).markedForDeletionBy).toBe('raph')
+    })
+
+    it('answers 409 instead of marking twice when two marks race', async () => {
+        const stale = await Bitacora.findById(entryId)
+        await patch({})
+        vi.spyOn(Bitacora, 'findById').mockResolvedValueOnce(stale)
+        getUserSession.mockResolvedValueOnce({ user: owner })
+        await expect(patch({})).rejects.toMatchObject({ statusCode: 409 })
+        vi.restoreAllMocks()
+        expect(await StaffNotification.countDocuments()).toBe(1)
+    })
+
     it('still marks the entry when the notification cannot be stored', async () => {
         const spy = vi.spyOn(StaffNotification, 'updateOne').mockRejectedValueOnce(new Error('db down'))
         const err = vi.spyOn(console, 'error').mockImplementation(() => {})

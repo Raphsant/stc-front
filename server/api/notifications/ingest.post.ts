@@ -3,6 +3,8 @@ import { storeNotification } from '../../utils/notifications'
 import { isKind, kindDef } from '../../../shared/notifications'
 
 const MAX_EVENTS = 100
+// 100 events of whitelisted fields fit in a few dozen KB; refuse anything far bigger before reading it.
+const MAX_BYTES = 512 * 1024
 const DEDUPE_RE = /^[\w.:-]{1,200}$/
 // stc-billing drops events older than a week; anything far in the future is a clock bug.
 // An older event would also expire on arrival and come back as new on every redelivery.
@@ -29,6 +31,14 @@ export default defineEventHandler(async (event) => {
         throw createError({ statusCode: 401, statusMessage: 'Invalid API key' })
     }
 
+    // readBody buffers the whole request, so the size is checked first. stc-billing
+    // sends JSON with a Content-Length; a body without one (chunked) is refused.
+    const length = Number(getHeader(event, 'content-length'))
+    if (!Number.isFinite(length) || getHeader(event, 'content-length') === undefined) {
+        throw createError({ statusCode: 411, statusMessage: 'Content-Length required' })
+    }
+    if (length > MAX_BYTES) throw createError({ statusCode: 413, statusMessage: `Body larger than ${MAX_BYTES} bytes` })
+
     const body = await readBody(event)
     const events = body?.events
     if (!Array.isArray(events) || events.length === 0 || events.length > MAX_EVENTS) {
@@ -45,9 +55,10 @@ export default defineEventHandler(async (event) => {
         const reject = (reason: string) => rejected.push({ dedupeKey, reason })
         if (!dedupeKey) { reject('invalid dedupeKey'); continue }
         if (!isKind(e.kind) || kindDef(e.kind).source !== 'billing') { reject('unknown kind'); continue }
+        // Type and format first: new Date() on an arbitrary JSON object can throw.
+        if (typeof e.occurredAt !== 'string' || !ISO_RE.test(e.occurredAt)) { reject('invalid occurredAt'); continue }
         const occurredAt = new Date(e.occurredAt)
-        if (typeof e.occurredAt !== 'string' || !ISO_RE.test(e.occurredAt) || Number.isNaN(occurredAt.getTime())
-            || occurredAt.getTime() > now + MAX_FUTURE_MS || occurredAt.getTime() < now - MAX_AGE_MS) {
+        if (Number.isNaN(occurredAt.getTime()) || occurredAt.getTime() > now + MAX_FUTURE_MS || occurredAt.getTime() < now - MAX_AGE_MS) {
             reject('invalid occurredAt'); continue
         }
 

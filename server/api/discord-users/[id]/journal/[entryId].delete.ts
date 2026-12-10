@@ -1,6 +1,6 @@
 import mongoose from 'mongoose'
 import { DashBoardLog } from '../../../../models/dashboardLog.schema'
-import { dismissNotification } from '../../../../utils/notifications'
+import { dismissJournalDeletion } from '../../../../utils/notifications'
 
 export default defineEventHandler(async (event) => {
     const entryId = getRouterParam(event, 'entryId')
@@ -18,6 +18,6 @@ export default defineEventHandler(async (event) => {
     })
 
     await entry.deleteOne()
-    await dismissNotification(`journal.deletion_requested:${String(entry._id)}`)
+    await dismissJournalDeletion(String(entry._id))
     return { success: true }
 })

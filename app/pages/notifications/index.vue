@@ -50,6 +50,7 @@ const { data, pending, error, refresh } = useFetch<{
   total: number
   kinds: { kind: string; label: string; icon: string }[]
   asOf: string
+  applied: { kind?: string; severity?: string }
 }>('/api/notifications', {
   query: computed(() => ({
     kind: kind.value === 'all' ? undefined : kind.value,
@@ -93,10 +94,10 @@ const busy = ref(false)
 async function readAll() {
   busy.value = true
   try {
-    await markAllRead(data.value?.asOf ?? new Date().toISOString(), {
-      kind: kind.value === 'all' ? undefined : kind.value,
-      severity: severityParam.value,
-    })
+    // Filters and time from the same response, i.e. the list actually on screen,
+    // never the filters just picked while their list is still loading.
+    if (!data.value) return
+    await markAllRead(data.value.asOf, data.value.applied)
     await refresh()
   } catch (e: any) {
     toast.add({ title: 'No se pudo actualizar', description: e?.statusMessage || '', color: 'error' })
@@ -118,7 +119,7 @@ async function reload() {
         <div class="stc-page-sub">Pagos fallidos, disputas, accesos a Discord, ventas y solicitudes de la bitácora.</div>
       </div>
       <div class="np-actions">
-        <button class="stc-btn sm" :disabled="busy || status === 'read' || !data" @click="readAll">
+        <button class="stc-btn sm" :disabled="busy || pending || status === 'read' || !data" @click="readAll">
           <UIcon name="i-lucide-check-check" class="w-3.5 h-3.5" />
           Marcar todo como leído
         </button>

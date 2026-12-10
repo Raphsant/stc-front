@@ -54,6 +54,9 @@ describe('GET /api/notifications', () => {
         expect(res.total).toBe(5)
         expect(res.items.map((n: any) => n.link)).toEqual(['/billing/orders/ord_3', '/billing/orders/ord_2'])
         expect(res.kinds.map((k: any) => k.kind)).toContain('billing.order_paid')
+        expect(res.applied).toEqual({ kind: undefined, severity: undefined })
+        vi.mocked(globalThis.getQuery).mockReturnValue({ kind: 'billing.order_paid', severity: 'info', status: 'unread' })
+        expect((await list({})).applied).toEqual({ kind: 'billing.order_paid', severity: 'info' })
     })
 
     it('clamps limit and ignores junk paging values', async () => {

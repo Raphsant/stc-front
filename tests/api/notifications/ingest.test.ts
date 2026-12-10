@@ -35,6 +35,7 @@ beforeEach(async () => {
     await StaffNotification.deleteMany({})
     config.notificationsIngestKey = 'secret-key'
     headers['x-api-key'] = 'secret-key'
+    headers['content-length'] = '2048'
     vi.mocked(globalThis.readBody).mockReset()
 })
 
@@ -52,6 +53,21 @@ describe('POST /api/notifications/ingest', () => {
         await expect(handler({})).rejects.toMatchObject({ statusCode: 401 })
         headers['x-api-key'] = 'short'
         await expect(handler({})).rejects.toMatchObject({ statusCode: 401 })
+    })
+
+    it('refuses a body without a length or larger than the limit, before reading it', async () => {
+        headers['content-length'] = undefined
+        await expect(handler({})).rejects.toMatchObject({ statusCode: 411 })
+        headers['content-length'] = String(512 * 1024 + 1)
+        await expect(handler({})).rejects.toMatchObject({ statusCode: 413 })
+        expect(globalThis.readBody).not.toHaveBeenCalled()
+    })
+
+    it('rejects a timestamp object that cannot become a date, and still stores the rest', async () => {
+        vi.mocked(globalThis.readBody).mockResolvedValue({
+            events: [ev({ dedupeKey: 'x', occurredAt: JSON.parse('{"valueOf":1,"toString":1}') }), ev({ dedupeKey: 'y' })],
+        })
+        expect(await handler({})).toEqual({ accepted: 1, duplicates: 0, rejected: [{ dedupeKey: 'x', reason: 'invalid occurredAt' }] })
     })
 
     it('rejects a malformed batch', async () => {
@@ -122,6 +138,18 @@ describe('POST /api/notifications/ingest', () => {
         const doc = await StaffNotification.findOne().lean()
         expect(doc.severity).toBe('warning')
         expect(doc.expiresAt.getTime() - doc.occurredAt.getTime()).toBe(90 * 86400_000)
+    })
+
+    it('builds the indexes itself when Mongoose\'s own build failed, instead of refusing every write', async () => {
+        vi.resetModules()
+        const { storeNotification } = await import('#server/utils/notifications')
+        const init = vi.spyOn(StaffNotification, 'init').mockRejectedValue(new Error('stepdown'))
+        const create = vi.spyOn(StaffNotification, 'createIndexes').mockRejectedValueOnce(new Error('still down'))
+        const input = { kind: 'billing.order_paid' as const, dedupeKey: 'k1', payload: { orderId: 'o1' } }
+        await expect(storeNotification(input)).rejects.toThrow('still down')
+        expect(await storeNotification(input)).toBe('created')
+        expect(create).toHaveBeenCalledTimes(2)
+        init.mockRestore(); create.mockRestore()
     })
 
     it('has a unique index on dedupeKey and a TTL index on expiresAt', async () => {

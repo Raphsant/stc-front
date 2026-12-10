@@ -113,6 +113,8 @@ const hasNext = computed(() => (data.value?.length ?? 0) > PAGE_SIZE)
             <span class="stc-badge" :class="statusMeta(ORDER_STATUS, r.order.status).tone">
               {{ statusMeta(ORDER_STATUS, r.order.status).label }}
             </span>
+            <!-- Not bought here: stands for a subscription moved from Payments AI. -->
+            <span v-if="r.order.origin === 'import'" class="bo-origin">Importada</span>
           </div>
 
           <div class="bo-col-prov">
@@ -167,6 +169,7 @@ html:not(.dark) .bo-trow:hover { background: rgba(0,0,0,.02); }
 
 .bo-date     { display: block; font-size: 12px; color: var(--dim); white-space: nowrap; }
 .bo-date-sub { display: block; font-size: 11px; color: var(--faint); margin-top: 2px; }
+.bo-origin { display: block; font-size: 10.5px; color: var(--faint); margin-top: 3px; }
 
 @media (max-width: 1100px) {
   .bo-grid { grid-template-columns: minmax(170px, 1.4fr) minmax(150px, 1.2fr) 110px 110px minmax(120px, 1fr); }

@@ -13,7 +13,8 @@ export default defineEventHandler(async (event) => {
         const last7From = new Date(todayUtc.getTime() - 6 * day)
         const last30From = new Date(todayUtc.getTime() - 29 * day)
         const prev30From = new Date(todayUtc.getTime() - 59 * day)
-        const prev30To = new Date(todayUtc.getTime() - 30 * day)
+        // Exclusive end: prev30 is the 30 days right before last30 (days 59..30 ago).
+        const prev30To = last30From
         const daily90From = new Date(todayUtc.getTime() - 89 * day)
 
         const [dailyAgg, byChannelAgg, totalsAgg, lifetimeAgg, lastMessageAgg] = await Promise.all([

@@ -1,8 +1,11 @@
+import mongoose from 'mongoose'
 import { DashBoardLog } from '../../../../models/dashboardLog.schema'
+import { dismissJournalDeletion } from '../../../../utils/notifications'
 
 export default defineEventHandler(async (event) => {
     const entryId = getRouterParam(event, 'entryId')
     const admin = await requireSuperAdmin(event)
+    if (!mongoose.isObjectIdOrHexString(entryId)) throw createError({ statusCode: 400, statusMessage: 'Id de entrada inválido' })
 
     const entry = await Bitacora.findById(entryId)
     if (!entry) throw createError({ statusCode: 404, statusMessage: 'Entry not found' })
@@ -15,5 +18,6 @@ export default defineEventHandler(async (event) => {
     })
 
     await entry.deleteOne()
+    await dismissJournalDeletion(String(entry._id))
     return { success: true }
 })

@@ -48,6 +48,8 @@ export default defineNuxtConfig({
         // stc-billing admin API (staff screens /billing/*). Set NUXT_BILLING_API_URL and NUXT_BILLING_ADMIN_API_KEY.
         billingApiUrl: '',
         billingAdminApiKey: '',
+        // Shared secret stc-billing sends to POST /api/notifications/ingest. Set NUXT_NOTIFICATIONS_INGEST_KEY.
+        notificationsIngestKey: '',
         public: {
             appVersion: pkg.version
         }

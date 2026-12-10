@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { roleLabel } from '#shared/permissions'
+import { visibleKinds } from '#shared/notifications'
 
 const isMoreOpen = ref(false)
 const route = useRoute()
@@ -14,6 +15,8 @@ async function logout() {
 
 const isSuperAdmin = computed(() => (session.value?.user as any)?.role === 'superadmin')
 const roleName = computed(() => roleLabel((session.value?.user as any)?.role))
+// The bell and the page only exist for roles that receive some kind of notification.
+const hasNotifications = computed(() => visibleKinds(session.value?.user).length > 0)
 
 const navItems = computed(() => [
   { label: 'Dashboard',  icon: 'i-lucide-layout-dashboard', to: '/' },
@@ -30,6 +33,9 @@ const navItems = computed(() => [
   { label: 'Logs',       icon: 'i-lucide-file-text',        to: '/logs' },
   { label: 'Bot Status', icon: 'i-lucide-radio',            to: '/status' },
   { label: 'Changelog',  icon: 'i-lucide-scroll-text',      to: '/changelog' },
+  ...(hasNotifications.value ? [
+    { label: 'Notificaciones', icon: 'i-lucide-bell', to: '/notifications' },
+  ] : []),
   ...(isSuperAdmin.value ? [
     { label: 'Eliminaciones', icon: 'i-lucide-flag', to: '/journal/pending-deletions' },
     { label: 'Cuentas', icon: 'i-lucide-user-cog', to: '/staff' },
@@ -165,10 +171,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
             />
           </button>
 
-          <button class="stc-top-icon" title="Notificaciones">
-            <span class="nd" />
-            <UIcon name="i-lucide-bell" class="w-[17px] h-[17px]" />
-          </button>
+          <NotificationsBell v-if="hasNotifications" />
         </div>
       </header>
 

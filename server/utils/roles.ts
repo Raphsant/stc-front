@@ -1,4 +1,4 @@
-import { hasScope, type MetricScope } from '../../shared/permissions'
+import { hasScope, type Scope } from '../../shared/permissions'
 
 export async function requireSuperAdmin(event: any) {
     const { user } = await getUserSession(event)
@@ -16,7 +16,7 @@ export function isSuperAdmin(user: any): boolean {
  * 403 unless the logged-in staff member's role carries `scope`
  * (shared/permissions.ts). Returns the session user.
  */
-export async function requireScope(event: any, scope: MetricScope) {
+export async function requireScope(event: any, scope: Scope) {
     const { user } = await getUserSession(event)
     if (!hasScope(user, scope)) {
         throw createError({ statusCode: 403, statusMessage: 'Tu rol no tiene permiso para ver esto' })

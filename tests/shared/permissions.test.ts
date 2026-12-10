@@ -3,7 +3,16 @@ import { hasScope, ROLE_SCOPES, roleLabel, scopesOf, STAFF_ROLES } from '#shared
 
 describe('metric scopes', () => {
     it('gives the owner everything', () => {
-        expect(scopesOf('superadmin')).toEqual(['metrics:counts', 'metrics:money', 'metrics:members', 'metrics:export', 'metrics:admin'])
+        expect(scopesOf('superadmin')).toEqual([
+            'metrics:counts', 'metrics:money', 'metrics:members', 'metrics:export', 'metrics:admin',
+            'notify:billing-alerts', 'notify:billing-activity', 'notify:journal',
+        ])
+    })
+
+    it('sends notifications to the owner only, for now', () => {
+        for (const role of ['finance', 'admin']) {
+            expect(scopesOf(role).filter(s => s.startsWith('notify:'))).toEqual([])
+        }
     })
 
     it('gives finance the money and the export, not the reconciliation', () => {

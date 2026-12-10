@@ -5,7 +5,9 @@ const PUBLIC_ROUTES = [
     '/api/auth/me',
     // Checks for itself: open only while there are no accounts, superadmin-only after.
     '/api/auth/register',
-    '/api/discord-users/mass-create'
+    '/api/discord-users/mass-create',
+    // stc-billing's outbox; checks its own API key.
+    '/api/notifications/ingest',
 ]
 
 

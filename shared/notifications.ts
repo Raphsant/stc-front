@@ -189,6 +189,7 @@ export const NOTIFICATION_KINDS = {
         collapseAfter: 3,
         fields: {
             entryId: { type: 'id', required: true },
+            markId: { type: 'id', required: true },
             discordUserId: { type: 'id', required: true },
             discordUsername: { type: 'text', max: 100 },
             markedBy: { type: 'text', max: 100, required: true },

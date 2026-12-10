@@ -1,5 +1,5 @@
 import { StaffNotification } from '../../models/StaffNotification.schema'
-import { notificationFilter } from '../../utils/notifications'
+import { notificationFilter, pruneStaleJournalAlerts } from '../../utils/notifications'
 import { kindDef, presentNotification, visibleKinds, type PresentedNotification } from '../../../shared/notifications'
 
 const MAX_LIMIT = 100
@@ -26,6 +26,7 @@ export default defineEventHandler(async (event) => {
     const filter = notificationFilter(user, { kind: q.kind, severity: q.severity, status: q.status })
     const asOf = new Date().toISOString()
     if (!filter) return { items: [], total: 0, kinds, asOf, applied }
+    if (kinds.some(k => k.kind === 'journal.deletion_requested')) await pruneStaleJournalAlerts()
 
     const [docs, total] = await Promise.all([
         StaffNotification.find(filter).sort({ occurredAt: -1, _id: -1 }).skip(offset).limit(limit).lean(),

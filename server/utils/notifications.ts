@@ -1,5 +1,6 @@
 import mongoose from 'mongoose'
 import { StaffNotification } from '../models/StaffNotification.schema'
+import { Bitacora } from '../models/Bitacora.schema'
 import {
     isKind, kindDef, parsePayload, RETENTION_DAYS, SEVERITIES, severityOf, visibleKinds,
     type NotificationKind, type Severity,
@@ -87,6 +88,44 @@ export async function dismissNotification(dedupeKey: string): Promise<void> {
         await StaffNotification.deleteOne({ dedupeKey })
     } catch (e: any) {
         console.error(`[notifications] dismiss failed: ${e?.message ?? e}`)
+    }
+}
+
+const PRUNE_EVERY_MS = 60_000
+let lastPruneAt = 0
+
+/**
+ * Removes deletion-request alerts whose mark no longer exists (entry unmarked,
+ * re-marked or deleted). Unmark and delete already withdraw their alert, but if
+ * that write failed it is never retried; this repairs it once the database is
+ * back. Runs from the bell and the list, at most once a minute per server, and
+ * never fails the request that triggered it.
+ */
+export async function pruneStaleJournalAlerts({ force = false } = {}): Promise<number> {
+    const now = Date.now()
+    if (!force && now - lastPruneAt < PRUNE_EVERY_MS) return 0
+    lastPruneAt = now
+    try {
+        const alerts = await StaffNotification.find({ kind: 'journal.deletion_requested' })
+            .select('payload.entryId payload.markId').lean<{ _id: unknown; payload?: { entryId?: string; markId?: string } }[]>()
+        if (!alerts.length) return 0
+
+        const ids = [...new Set(alerts.map(a => a.payload?.entryId).filter((id): id is string => !!id && mongoose.isObjectIdOrHexString(id)))]
+        const marked = await Bitacora.find({ _id: { $in: ids }, markedForDeletion: true })
+            .select('markedForDeletionId').lean<{ _id: unknown; markedForDeletionId?: string | null }[]>()
+        const currentMark = new Map(marked.map(e => [String(e._id), e.markedForDeletionId ?? null]))
+
+        const stale = alerts.filter(a => {
+            const mark = currentMark.get(String(a.payload?.entryId))
+            // Alerts and marks from before mark ids existed both count as "no id".
+            return mark === undefined || mark !== (a.payload?.markId ?? null)
+        })
+        if (!stale.length) return 0
+        const res = await StaffNotification.deleteMany({ _id: { $in: stale.map(a => a._id) } })
+        return res.deletedCount
+    } catch (e: any) {
+        console.error(`[notifications] prune failed: ${e?.message ?? e}`)
+        return 0
     }
 }
 

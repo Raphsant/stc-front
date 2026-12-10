@@ -1,6 +1,6 @@
 import { StaffNotification } from '../../models/StaffNotification.schema'
-import { notificationFilter } from '../../utils/notifications'
-import { buildPanel, kindDef, presentNotification, type KindCount, type NotificationKind, type PresentedNotification } from '../../../shared/notifications'
+import { notificationFilter, pruneStaleJournalAlerts } from '../../utils/notifications'
+import { buildPanel, kindDef, visibleKinds, presentNotification, type KindCount, type NotificationKind, type PresentedNotification } from '../../../shared/notifications'
 
 // GET /api/notifications/summary  →  the bell: unread counts and the grouped panel rows.
 export default defineEventHandler(async (event) => {
@@ -9,6 +9,7 @@ export default defineEventHandler(async (event) => {
     const asOf = new Date()
     const filter = notificationFilter(user, { status: 'unread' })
     if (!filter) return buildPanel([], [], asOf)
+    if (visibleKinds(user).includes('journal.deletion_requested')) await pruneStaleJournalAlerts()
 
     const counts = await StaffNotification.aggregate<KindCount & { _id: NotificationKind }>([
         { $match: filter },

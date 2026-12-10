@@ -8,6 +8,7 @@ let del: (e: any) => Promise<any>
 let Bitacora: any
 let DiscordUser: any
 let StaffNotification: any
+let pruneStaleJournalAlerts: (o?: { force?: boolean }) => Promise<number>
 const getUserSession = vi.fn()
 
 const staff = { id: 'staff1', username: 'maria', role: 'admin' }
@@ -19,6 +20,7 @@ beforeAll(async () => {
     ;({ DiscordUser } = await import('#server/models/DiscordUser.schema'))
     ;({ StaffNotification } = await import('#server/models/StaffNotification.schema'))
     await StaffNotification.init()
+    ;({ pruneStaleJournalAlerts } = await import('#server/utils/notifications'))
     vi.stubGlobal('Bitacora', Bitacora)
     vi.stubGlobal('DiscordUser', DiscordUser)
     vi.stubGlobal('getUserSession', getUserSession)
@@ -47,7 +49,10 @@ describe('bitácora deletion requests', () => {
         const n = await StaffNotification.findOne().lean()
         expect(n.kind).toBe('journal.deletion_requested')
         expect(n.severity).toBe('warning')
-        expect(n.payload).toEqual({ entryId, discordUserId: '555', discordUsername: 'trader_joe', markedBy: 'maria' })
+        expect(n.payload).toEqual({ entryId, markId: expect.any(String), discordUserId: '555', discordUsername: 'trader_joe', markedBy: 'maria' })
+        const entry = await Bitacora.findById(entryId).lean()
+        expect(n.payload.markId).toBe(entry.markedForDeletionId)
+        expect(n.dedupeKey).toBe(`journal.deletion_requested:${entryId}:${entry.markedForDeletionId}`)
         expect(n.readBy).toEqual(['staff1'])
     })
 
@@ -112,7 +117,6 @@ describe('bitácora deletion requests', () => {
         await duringNotificationWrite(async () => {
             getUserSession.mockResolvedValueOnce({ user: owner })
             await patch({}) // unmark the first mark
-            await new Promise(r => setTimeout(r, 2))
             getUserSession.mockResolvedValueOnce({ user: owner })
             await patch({}) // mark again, by someone else
         })
@@ -129,7 +133,6 @@ describe('bitácora deletion requests', () => {
         const original = StaffNotification.deleteOne.bind(StaffNotification)
         // A new mark lands between the unmark's save and its withdrawal.
         vi.spyOn(StaffNotification, 'deleteOne').mockImplementationOnce(async (...args: any[]) => {
-            await new Promise(r => setTimeout(r, 2))
             getUserSession.mockResolvedValueOnce({ user: owner })
             await patch({})
             return original(...args)
@@ -140,6 +143,61 @@ describe('bitácora deletion requests', () => {
         expect(all).toHaveLength(1)
         expect(all[0].payload.markedBy).toBe('raph')
         expect((await Bitacora.findById(entryId).lean()).markedForDeletionBy).toBe('raph')
+    })
+
+    it('keeps the newer alert even when the old and new mark share the same millisecond', async () => {
+        vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-10T12:00:00Z') })
+        try {
+            await patch({}) // mark
+            const original = StaffNotification.deleteOne.bind(StaffNotification)
+            vi.spyOn(StaffNotification, 'deleteOne').mockImplementationOnce(async (...args: any[]) => {
+                getUserSession.mockResolvedValueOnce({ user: owner })
+                await patch({}) // re-mark at the very same time
+                return original(...args)
+            })
+            await patch({}) // unmark the first mark
+        } finally {
+            vi.useRealTimers()
+            vi.restoreAllMocks()
+        }
+        expect(await StaffNotification.countDocuments()).toBe(1)
+        expect((await Bitacora.findById(entryId).lean()).markedForDeletion).toBe(true)
+    })
+
+    it('cleans up an alert whose withdrawal failed, on a later check', async () => {
+        await patch({})
+        vi.spyOn(StaffNotification, 'deleteOne').mockRejectedValueOnce(new Error('db blip'))
+        const err = vi.spyOn(console, 'error').mockImplementation(() => {})
+        await patch({}) // unmark: saved, but the withdrawal failed
+        vi.restoreAllMocks()
+        expect(await StaffNotification.countDocuments()).toBe(1)
+        expect(await pruneStaleJournalAlerts({ force: true })).toBe(1)
+        expect(await StaffNotification.countDocuments()).toBe(0)
+        err.mockRestore()
+    })
+
+    it('prunes alerts of deleted or re-marked entries and keeps the current one', async () => {
+        const other = await Bitacora.create({ discordUserId: '555', type: 'text', content: 'y', adminId: 'a', adminUsername: 'maria' })
+        await patch({}) // current mark on entryId: kept
+        await StaffNotification.create([
+            { kind: 'journal.deletion_requested', severity: 'warning', source: 'front', dedupeKey: 'old-mark',
+              payload: { entryId, markId: 'older' }, occurredAt: new Date(), expiresAt: new Date(Date.now() + 86400_000) },
+            { kind: 'journal.deletion_requested', severity: 'warning', source: 'front', dedupeKey: 'unmarked',
+              payload: { entryId: String(other._id), markId: 'x' }, occurredAt: new Date(), expiresAt: new Date(Date.now() + 86400_000) },
+            { kind: 'journal.deletion_requested', severity: 'warning', source: 'front', dedupeKey: 'gone',
+              payload: { entryId: 'a'.repeat(24), markId: 'y' }, occurredAt: new Date(), expiresAt: new Date(Date.now() + 86400_000) },
+        ])
+        expect(await pruneStaleJournalAlerts({ force: true })).toBe(3)
+        expect(await StaffNotification.countDocuments()).toBe(1)
+    })
+
+    it('keeps an alert from before mark ids while its entry is still marked', async () => {
+        await Bitacora.updateOne({ _id: entryId }, { markedForDeletion: true, markedForDeletionAt: new Date(), markedForDeletionBy: 'maria' })
+        await StaffNotification.create({ kind: 'journal.deletion_requested', severity: 'warning', source: 'front', dedupeKey: 'legacy',
+            payload: { entryId }, occurredAt: new Date(), expiresAt: new Date(Date.now() + 86400_000) })
+        expect(await pruneStaleJournalAlerts({ force: true })).toBe(0)
+        await patch({}) // unmark the legacy mark
+        expect(await pruneStaleJournalAlerts({ force: true })).toBe(1)
     })
 
     it('answers 409 instead of marking twice when two marks race', async () => {

@@ -186,8 +186,11 @@ describe('GET /api/notifications/summary', () => {
     })
 
     it('leaves out what this person already read', async () => {
+        const { Bitacora } = await import('#server/models/Bitacora.schema')
+        const entry = await (Bitacora as any).create({ discordUserId: '123', type: 'text', content: 'x', adminId: 'a',
+            adminUsername: 'raph', markedForDeletion: true, markedForDeletionId: 'm1' })
         await store({ kind: 'journal.deletion_requested', dedupeKey: 'j1', actorId: 'owner1',
-            payload: { entryId: 'e1', discordUserId: '123', markedBy: 'raph' } })
+            payload: { entryId: String(entry._id), markId: 'm1', discordUserId: '123', markedBy: 'raph' } })
         as(owner)
         expect((await summary({})).unread).toBe(0)
         as(other)

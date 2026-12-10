@@ -47,6 +47,12 @@ export const Bitacora = defineMongooseModel({
       type: String,
       default: null,
     },
+    // Identifies one mark (a new id each time). Unmark only applies to the mark it
+    // read, and the mark's notification is keyed by it (server/utils/notifications.ts).
+    markedForDeletionId: {
+      type: String,
+      default: null,
+    },
     // AI analysis of image entries (Discord chat screenshots). Populated on
     // demand via POST .../journal/[entryId]/analyze. See server/utils/ai.ts.
     analysisStatus: {

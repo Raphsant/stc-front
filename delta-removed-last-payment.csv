@@ -1,0 +1,240 @@
+group,discordId,username,displayName,lastDeltaPaymentDate,lastDeltaPaymentAmount,lastDeltaPaymentProduct,lastDeltaPaymentType,lastDeltaOrderId,daysSinceLastDeltaPayment,paidDeltaInvoices,unpaidAttemptsAfterLast,lastUnpaidAttempt,refundedInvoices,lastAnyPaymentDate,lastAnyPaymentProduct,ordersChecked,invoicesChecked
+Main list (churned/cancelled),848340895182356510,s4m4nth4tr4d3,Sam,2026-10-08,88.00 USD,Grupo Delta - Mensual,renewal,2542603,35,13,1,abandoned 2026-11-07,0,2026-10-08,Grupo Delta - Mensual,1,18
+Main list (churned/cancelled),885253641521491969,antonio.is,Antonio.IS,2026-10-06,88.00 USD,Grupo Delta - Mensual,renewal,2532135,37,19,0,,0,2026-10-06,Grupo Delta - Mensual,1,19
+Main list (churned/cancelled),1336844533539016735,richard.churry_59079,Richard Amaya,2026-10-06,88.00 USD,Grupo Delta - Mensual,renewal,2199421,38,21,0,,0,2026-10-06,Grupo Delta - Mensual,1,21
+Main list (churned/cancelled),1102302673027477534,josepmrobert,JM Robert,2026-10-01,88.00 USD,Grupo Delta - Mensual,renewal,2673812,42,18,0,,0,2026-10-01,Grupo Delta - Mensual,2,19
+Main list (churned/cancelled),1086206118310727783,angel_alcoba,Angel Alcoba,2026-09-28,88.00 USD,Grupo Delta - Mensual,renewal,2149644,45,21,1,abandoned 2026-10-28,0,2026-09-28,Grupo Delta - Mensual,2,23
+Main list (churned/cancelled),1148436838843957319,alient0455,Enrique F,2026-09-28,88.00 USD,Grupo Delta - Mensual,renewal,2653110,46,18,0,,0,2026-09-28,Grupo Delta - Mensual,1,18
+Main list (churned/cancelled),752241058284437576,yipif,Juan Pablo Franco,2026-08-25,88.00 USD,Grupo Delta - Mensual,renewal,2792861,79,9,1,abandoned 2026-09-24,0,2026-08-25,Grupo Delta - Mensual,1,17
+Main list (churned/cancelled),1034148905950138521,renatohague,RenatoHague,2026-08-19,88.00 USD,Grupo Delta,initial,6657485,85,2,0,,0,2026-08-19,Grupo Delta,2,2
+Main list (churned/cancelled),1347933206694858903,brave_maypole_59774,Ani,2026-08-18,88.00 USD,Grupo Delta,initial,6641948,86,1,0,,0,2026-08-18,Grupo Delta,1,1
+Main list (churned/cancelled),741470883469590599,markztx,MarkCVZ,2026-08-15,88.00 USD,Grupo Delta,renewal,5880973,89,3,0,,0,2026-08-15,Grupo Delta,1,3
+Main list (churned/cancelled),1445160560260939836,jaumepina,JPC,2026-08-15,88.00 USD,Grupo Delta,initial,6617070,89,1,0,,0,2026-08-15,Grupo Delta,1,1
+Main list (churned/cancelled),417115103285215232,xenvius1999,sebas,2026-08-13,88.00 USD,Grupo Delta,renewal,5316984,91,5,0,,0,2026-08-13,Grupo Delta,1,5
+Main list (churned/cancelled),790659042027634708,.daniellazo,DanielLazo,2026-08-12,88.00 USD,Grupo Delta,initial,6590005,92,1,0,,0,2026-10-07,Houston | Cómo Aprovechar las Small Caps ahora SIN el PDT Rule haciendo Day Trading (Español),2,2
+Main list (churned/cancelled),869687187434790972,xloroy,Loroy,2026-08-12,74.80 USD,Grupo Delta,initial,6584995,92,1,0,,0,2026-08-12,Grupo Delta,1,1
+Main list (churned/cancelled),1205643594459775018,rasel_munoz,river90,2026-08-12,88.00 USD,Grupo Delta,renewal,6277547,92,2,0,,0,2026-08-12,Grupo Delta,1,2
+Main list (churned/cancelled),1205959225432342538,freerunner_08249,freerunner,2026-08-12,88.00 USD,Grupo Delta,initial,6584429,92,2,0,,0,2026-08-12,Grupo Delta,2,2
+Main list (churned/cancelled),1384406500885135402,educaxx_32491,Casánox13,2026-08-09,88.00 USD,Grupo Delta - Mensual,renewal,2644193,95,11,0,,0,2026-08-09,Grupo Delta - Mensual,1,11
+Main list (churned/cancelled),1386080005641080992,omartrade1,Omar Luis Suarez,2026-08-09,88.00 USD,Grupo Delta,renewal,5781258,95,3,0,,0,2026-08-09,Grupo Delta,1,3
+Main list (churned/cancelled),275674247249264640,telenti,telenti,2026-08-06,88.00 USD,Grupo Delta,renewal,5483118,98,4,0,,0,2026-08-06,Grupo Delta,1,4
+Main list (churned/cancelled),350043929091112960,jjhernandez_es,J.J. Hernández Moya,2026-08-06,88.00 USD,Grupo Delta,renewal,5662841,98,5,1,abandoned 2026-09-06,0,2026-08-06,Grupo Delta,4,9
+Main list (churned/cancelled),1424815114070134874,wex_ter,Wex🍀💲,2026-08-06,88.00 USD,Grupo Delta,renewal,3602777,98,11,1,abandoned 2026-09-06,0,2026-08-06,Grupo Delta,1,12
+Main list (churned/cancelled),1523781719906586725,joanmoreno110213,Joan,2026-08-06,88.00 USD,Grupo Delta,renewal,6151625,98,2,0,,0,2026-08-06,Grupo Delta,1,2
+Main list (churned/cancelled),1362848649071296863,racnero_69335,Racnero,2026-08-06,88.00 USD,Grupo Delta,renewal,4239195,98,15,0,,0,2026-08-06,Grupo Delta,2,16
+Main list (churned/cancelled),1207057601343524894,manuel08130,Smallcapo,2026-08-04,88.00 USD,Grupo Delta - Mensual,renewal,2193275,100,19,1,abandoned 2026-09-04,0,2026-08-04,Grupo Delta - Mensual,1,20
+Main list (churned/cancelled),1403972711469940806,xavi_ksa,Xavi_KSA,2026-08-04,88.00 USD,Grupo Delta,renewal,3371544,100,12,0,,0,2026-08-04,Grupo Delta,3,14
+Main list (churned/cancelled),625791540505346058,andresfelipeacevedocano,Andrés felipe,2026-08-03,237.60 USD,Grupo Delta,initial,6508311,101,1,0,,0,2026-08-03,Grupo Delta,1,1
+Main list (churned/cancelled),671513212541337623,velo3200,Velo3200,2026-08-03,190.08 USD,Grupo Delta,initial,6498438,102,4,0,,0,2026-08-03,Grupo Delta,3,5
+Main list (churned/cancelled),732606582726328421,xavialte,𝐴𝑙𝑡𝑒,2026-08-03,88.00 USD,Grupo Delta,renewal,4221336,101,9,0,,0,2026-08-03,Grupo Delta,1,9
+Main list (churned/cancelled),1319475619247165476,way0678,Way🦈,2026-08-03,88.00 USD,Grupo Delta,renewal,3210771,101,13,0,,0,2026-08-03,Grupo Delta,1,13
+Main list (churned/cancelled),751665807343354008,alexpluss335,Alejandro,2026-08-02,88.00 USD,Grupo Delta,renewal,5190361,102,5,0,,0,2026-08-02,Grupo Delta,1,6
+Main list (churned/cancelled),1339345348937781451,sg4dev,Sergio,2026-08-02,88.00 USD,Grupo Delta,renewal,3861949,102,10,0,,0,2026-08-02,Grupo Delta,1,10
+Main list (churned/cancelled),1511298426124505129,ponce49018,Yotuel,2026-08-02,88.00 USD,Grupo Delta,renewal,5733309,102,3,1,abandoned 2026-09-02,0,2026-08-02,Grupo Delta,1,4
+Main list (churned/cancelled),1094019777963491348,luciatoday,lucia,2026-08-01,88.00 USD,Grupo Delta,renewal,5350476,103,4,0,,0,2026-08-01,Grupo Delta,1,4
+Main list (churned/cancelled),1147991810828935288,adrian0438,Adrian Otero,2026-08-01,88.00 USD,Grupo Delta,renewal,5422299,103,4,0,,0,2026-08-01,Grupo Delta,2,5
+Main list (churned/cancelled),428666208196493313,matisag,matisag,2026-07-30,88.00 USD,Grupo Delta,initial,6464420,105,1,0,,0,2026-07-30,Grupo Delta,1,1
+Main list (churned/cancelled),726069968969400393,cacerolo,Cacerolo,2026-07-30,88.00 USD,Grupo Delta,initial,6464800,105,4,1,abandoned 2026-08-30,0,2026-07-30,Grupo Delta,2,6
+Main list (churned/cancelled),1325960996866625696,adrianhrazer,Adrianh Razer,2026-07-30,88.00 USD,Grupo Delta,initial,6463227,105,2,1,abandoned 2026-08-30,0,2026-07-30,Grupo Delta,2,3
+Main list (churned/cancelled),810535392067190805,abaque_77,Abaque,2026-07-29,88.00 USD,Grupo Delta,initial,6456043,106,1,0,,0,2026-07-29,Grupo Delta,1,1
+Main list (churned/cancelled),758370533103763497,_richard.1983_,Richard.-,2026-07-27,237.60 USD,Grupo Delta,renewal,3804097,108,3,0,,0,2026-07-27,Grupo Delta,2,5
+Main list (churned/cancelled),294532311410540544,manelruiz,Manel Ruiz,2026-07-27,88.00 USD,Grupo Delta,initial,6436113,108,1,0,,0,2026-07-27,Grupo Delta,1,1
+Main list (churned/cancelled),455524062182113301,juanjunior99,juanjunior99,2026-07-27,88.00 USD,Grupo Delta,initial,6439844,108,1,0,,0,2026-07-27,Grupo Delta,1,1
+Main list (churned/cancelled),1487504576457216225,pain084673,Pain,2026-07-27,88.00 USD,Grupo Delta,initial,6439752,108,1,1,voided 2026-08-27,0,2026-07-27,Grupo Delta,1,2
+Main list (churned/cancelled),496175363542745089,adolin1,Fabio,2026-07-26,88.00 USD,Grupo Delta,renewal,6032958,109,2,0,,0,2026-07-26,Grupo Delta,1,2
+Main list (churned/cancelled),1519687983479918602,davidowski_70970,Davidowski,2026-07-25,88.00 USD,Grupo Delta,renewal,6020291,110,2,1,abandoned 2026-08-25,0,2026-07-25,Grupo Delta,1,3
+Main list (churned/cancelled),697944430140981278,serzium,,2026-07-24,88.00 USD,Grupo Delta,initial,6414983,111,1,1,abandoned 2026-08-24,0,2026-07-24,Grupo Delta,1,2
+Main list (churned/cancelled),164879016199847936,kraikus,Kraikus,2026-07-23,88.00 USD,Grupo Delta,renewal,3489513,112,11,0,,0,2026-07-23,Grupo Delta,1,11
+Main list (churned/cancelled),1039132093541793822,nach_49917,NachoGuitar,2026-07-23,88.00 USD,Grupo Delta,renewal,5996552,113,2,0,,0,2026-07-23,Grupo Delta,1,2
+Main list (churned/cancelled),1060491540465725520,smarpr,smarpr,2026-07-21,70.40 USD,Grupo Delta,initial,6388020,114,3,0,,0,2026-07-21,Grupo Delta,3,3
+Main list (churned/cancelled),1496200334316671139,davidalbero,Davidalb,2026-07-21,88.00 USD,Grupo Delta,renewal,5362992,114,4,0,,0,2026-07-21,Grupo Delta,1,4
+Main list (churned/cancelled),623995372293062668,tominuzzolese,7om1,2026-07-20,88.00 USD,Grupo Delta,initial,6372997,115,1,0,,0,2026-07-20,Grupo Delta,3,3
+Main list (churned/cancelled),312950703343665153,m4fia18,peterberger,2026-07-19,88.00 USD,Grupo Delta,initial,6359254,116,1,1,abandoned 2026-08-19,0,2026-07-19,Grupo Delta,1,2
+Main list (churned/cancelled),1359580508954038303,cristian8lr,Cristian8LR,2026-07-18,88.00 USD,Grupo Delta,renewal,5111924,117,8,1,disputed 2026-08-18,0,2026-07-18,Grupo Delta,3,9
+Main list (churned/cancelled),1486653543254462537,joseleonel_59531,Jose Leonel,2026-07-18,88.00 USD,Grupo Delta,renewal,5162295,117,3,0,,0,2026-07-18,Grupo Delta,1,3
+Main list (churned/cancelled),1422484595865157755,vaizak64,vaizak,2026-07-17,88.00 USD,Grupo Delta,renewal,5583465,118,5,0,,0,2026-07-17,Grupo Delta,2,5
+Main list (churned/cancelled),1081366536243130439,marcoscc71,MarcosC,2026-07-15,88.00 USD,Grupo Delta,renewal,4672192,120,7,0,,0,2026-07-15,Grupo Delta,1,7
+Main list (churned/cancelled),760587856371646535,elioagn,DecS,2026-07-13,88.00 USD,Grupo Delta,renewal,5549816,122,3,0,,0,2026-07-13,Grupo Delta,1,3
+Main list (churned/cancelled),1525935353708548331,david7_87600,David7,2026-07-12,88.00 USD,Grupo Delta,initial,6281561,123,1,1,refunded 2026-08-12,0,2026-07-12,Grupo Delta,1,2
+Main list (churned/cancelled),1143276434350161990,carlosmontiel,Carlos Montiel🇻🇪🇺🇸,2026-07-12,88.00 USD,Grupo Delta,renewal,5534257,124,3,1,abandoned 2026-08-12,0,2026-07-12,Grupo Delta,3,6
+Main list (churned/cancelled),422038062248230923,untalpoto,UnTalPoto,2026-07-10,88.00 USD,Grupo Delta,initial,6241681,125,1,0,,0,2026-07-10,Grupo Delta,1,1
+Main list (churned/cancelled),1192955032556027934,alejandrovp21,Alejandro V,2026-07-09,88.00 USD,Grupo Delta,renewal,3394642,127,11,0,,0,2026-07-09,Grupo Delta,1,11
+Main list (churned/cancelled),294208764989538304,alex987789,ALex987789,2026-07-07,237.60 USD,Grupo Delta,renewal,4601756,128,3,1,abandoned 2026-10-07,0,2026-07-07,Grupo Delta,1,4
+Main list (churned/cancelled),905836838332297296,rafaps2712,rafa-tikitaka,2026-07-07,88.00 USD,Grupo Delta,renewal,5265642,128,4,1,abandoned 2026-08-07,0,2026-07-07,Grupo Delta,1,5
+Main list (churned/cancelled),1055210695144259636,julio_avalos_,Julio Avalos,2026-07-07,88.00 USD,Grupo Delta,renewal,3919747,128,9,0,,0,2026-07-07,Grupo Delta,1,9
+Main list (churned/cancelled),1419273146145439754,mr.davidct,David CT,2026-07-07,88.00 USD,Grupo Delta,renewal,5491514,128,3,0,,0,2026-07-07,Grupo Delta,2,4
+Main list (churned/cancelled),918954019983085588,luis.molina,Luis,2026-07-07,88.00 USD,Grupo Delta,renewal,5486183,129,3,0,,0,2026-07-07,Grupo Delta,1,3
+Main list (churned/cancelled),1417073946309824624,german024958,Germán,2026-07-06,237.60 USD,Grupo Delta,renewal,3430551,129,5,0,,0,2026-07-06,Grupo Delta,1,5
+Main list (churned/cancelled),1275040066070249631,alexgabriel94,AlexLifeAndTrading,2026-07-06,88.00 USD,Grupo Delta,renewal,3602339,129,8,0,,0,2026-07-06,Grupo Delta,1,8
+Main list (churned/cancelled),1490451264780243115,isra.moraless,Israel 🇲🇽,2026-07-05,88.00 USD,Grupo Delta,renewal,5251325,130,4,0,,0,2026-07-05,Grupo Delta,1,4
+Main list (churned/cancelled),1523325014282338468,tenacious_flamingo_97427,Dan 🇪🇨🇮🇪,2026-07-05,88.00 USD,Grupo Delta,initial,6139412,130,1,1,voided 2026-08-05,0,2026-07-05,Grupo Delta,1,2
+Main list (churned/cancelled),264062177051148288,samuels7826,Daniel Silva,2026-07-05,88.00 USD,Grupo Delta - Mensual,renewal,2340373,130,3,1,abandoned 2026-08-05,0,2026-07-05,Grupo Delta - Mensual,2,9
+Main list (churned/cancelled),918882121605599292,desequeira,desequeira,2026-07-03,237.60 USD,Grupo Delta,renewal,4552123,132,3,0,,0,2026-07-03,Grupo Delta,1,3
+Main list (churned/cancelled),698553219126657074,jc_510,JC_510,2026-07-03,88.00 USD,Grupo Delta,renewal,4809215,132,6,0,,0,2026-07-03,Grupo Delta,1,6
+Main list (churned/cancelled),792872008119353354,diegob9034,Diegobs,2026-07-02,88.00 USD,Grupo Delta,renewal,5725737,133,2,1,abandoned 2026-08-01,0,2026-07-02,Grupo Delta,2,4
+Main list (churned/cancelled),1039166802250440864,jbcinderellaman,,2026-07-01,237.60 USD,Grupo Delta,renewal,4532578,134,3,0,,0,2026-07-01,Grupo Delta,1,3
+Main list (churned/cancelled),221079042248409090,rami3085,rami,2026-07-01,88.00 USD,Grupo Delta,initial,6091364,134,2,0,,0,2026-07-01,Grupo Delta,2,2
+Main list (churned/cancelled),1341094898606149875,isma1979_,isma14,2026-06-29,88.00 USD,Grupo Delta,renewal,5699588,136,5,0,,0,2026-06-29,Grupo Delta,3,6
+Main list (churned/cancelled),657419804876996618,cdiyarza,César D,2026-06-28,88.00 USD,Grupo Delta,renewal,4974781,137,5,0,,0,2026-06-28,Grupo Delta,1,5
+Main list (churned/cancelled),1374143510600614040,tigretrading,TigreTrading,2026-06-23,88.00 USD,Grupo Delta,initial,6000010,142,1,1,abandoned 2026-07-23,0,2026-06-23,Grupo Delta,1,2
+Main list (churned/cancelled),1250528585924481111,marherm876,Guillermo M,2026-06-22,88.00 USD,Grupo Delta,initial,5990419,143,1,0,,0,2026-06-22,Grupo Delta,1,1
+Main list (churned/cancelled),874345085679042621,jpc9467,JPC,2026-06-20,88.00 USD,Grupo Delta,renewal,5606598,146,5,0,,0,2026-06-20,Grupo Delta,3,6
+Main list (churned/cancelled),1214532705447051276,santyccg,Santyccg,2026-06-20,88.00 USD,Grupo Delta - Mensual,renewal,2432835,145,5,0,,0,2026-06-20,Grupo Delta - Mensual,2,5
+Main list (churned/cancelled),1504890582529740912,antonio_30920,Antonio,2026-06-17,201.96 USD,Grupo Delta,initial,5881009,149,1,0,,0,2026-06-17,Grupo Delta,3,1
+Main list (churned/cancelled),715475804141781002,charly3753,Carlos R,2026-06-15,237.60 USD,Grupo Delta,initial,5880536,150,1,1,abandoned 2026-09-15,0,2026-06-15,Grupo Delta,1,2
+Main list (churned/cancelled),325577784904646656,barreera,barrera,2026-06-15,88.00 USD,Grupo Delta,initial,5882656,150,1,0,,0,2026-06-15,Grupo Delta,1,1
+Main list (churned/cancelled),677171447881269270,cristiancowboy,CristianCowboy,2026-06-13,88.00 USD,Grupo Delta,renewal,5549378,152,4,1,abandoned 2026-07-13,0,2026-06-13,Grupo Delta,2,6
+Main list (churned/cancelled),453306249862184971,yancis7264,Yancis,2026-06-10,88.00 USD,Grupo Delta,renewal,5040707,155,4,0,,0,2026-06-10,Grupo Delta,1,4
+Main list (churned/cancelled),637017081849708554,altariux,DavidCT,2026-06-09,88.00 USD,Grupo Delta - Mensual,renewal,2214276,156,17,0,,0,2026-06-09,Grupo Delta - Mensual,1,17
+Main list (churned/cancelled),1222623571914788987,aleexxbm,Alex,2026-06-06,88.00 USD,Grupo Delta,renewal,5484869,159,3,1,abandoned 2026-07-06,0,2026-06-06,Grupo Delta,2,5
+Main list (churned/cancelled),1227934972648620056,luchix__,Luchix 🇦🇷🇳🇱,2026-06-06,88.00 USD,Grupo Delta,renewal,3222796,159,11,0,,0,2026-06-06,Grupo Delta,1,11
+Main list (churned/cancelled),860236638685102110,jesusperez4,jesusperez4,2026-05-27,237.60 USD,Grupo Delta,initial,5677227,169,1,0,,0,2026-05-27,Grupo Delta,2,2
+Main list (churned/cancelled),480777883330150415,josemi95rm,Jose Miguel,2026-05-24,237.60 USD,Grupo Delta,renewal,4944010,172,5,0,,0,2026-05-24,Grupo Delta,2,5
+Main list (churned/cancelled),820330732857196545,tim0to,Marcos  🇻🇪  🇨🇱,2026-05-24,88.00 USD,Grupo Delta - Mensual,renewal,2294423,172,15,0,,0,2026-05-24,Grupo Delta - Mensual,2,17
+Main list (churned/cancelled),815300029858054204,ivancor0081,Ivan,2026-05-23,237.60 USD,Grupo Delta,renewal,4934198,173,3,0,,0,2026-05-23,Grupo Delta,2,3
+Main list (churned/cancelled),441019610943455243,spotmen1853,Igna AR,2026-05-22,237.60 USD,Grupo Delta,initial,5631578,174,2,1,abandoned 2026-08-22,0,2026-05-22,Grupo Delta,4,6
+Main list (churned/cancelled),753999158259613739,vvfv1,Vane,2026-05-22,237.60 USD,Grupo Delta,initial,5632615,174,1,0,,0,2026-05-22,Grupo Delta,1,1
+Main list (churned/cancelled),1477392828039430285,drrc0968,DrRC,2026-05-19,237.60 USD,Grupo Delta,renewal,5117145,177,4,0,,0,2026-05-19,Grupo Delta,1,4
+Main list (churned/cancelled),1475214886241046760,facha_cra,Mariano Reggi,2026-05-18,237.60 USD,Grupo Delta,renewal,4905904,178,2,0,,0,2026-05-18,Grupo Delta,2,3
+Main list (churned/cancelled),1127057292836208681,mateo9741,Mateo,2026-05-14,237.60 USD,Grupo Delta,initial,5554262,182,1,0,,0,2026-05-14,Grupo Delta,2,2
+Main list (churned/cancelled),416285732676829184,animastur,animastur,2026-05-13,237.60 USD,Grupo Delta,initial,5550181,183,1,0,,0,2026-05-13,Grupo Delta,1,1
+Main list (churned/cancelled),1371860877686476871,mechasvillalo,JosueVS🇨🇷,2026-05-13,88.00 USD,Grupo Delta - Mensual,renewal,2727087,183,13,0,,0,2026-05-13,Grupo Delta - Mensual,1,13
+Main list (churned/cancelled),1399853553362669679,anaygonzalez349,Anay,2026-05-10,237.60 USD,Grupo Delta,initial,5522797,186,1,0,,0,2026-05-10,Grupo Delta,1,1
+Main list (churned/cancelled),1362777020077051934,edu_stonks,Edu_Stonks,2026-05-06,88.00 USD,Grupo Delta - Mensual,renewal,2530514,190,14,0,,0,2026-05-06,Grupo Delta - Mensual,1,14
+Main list (churned/cancelled),847182719523094528,mauricioottonelli,Mauri,2026-05-04,359.04 USD,Grupo Delta,initial,5409792,192,2,1,abandoned 2026-10-29,0,2026-05-04,Grupo Delta,12,6
+Main list (churned/cancelled),1324344788560117810,stocks_tng,Nelia Gallego 🇨🇺 🇪🇦 🇺🇲,2026-05-02,88.00 USD,Grupo Delta - Mensual,renewal,2412882,195,14,0,,0,2026-05-02,Grupo Delta - Mensual,1,15
+Main list (churned/cancelled),1079805572817375385,19montse,Montse,2026-04-28,237.60 USD,Grupo Delta,renewal,4774611,198,2,0,,0,2026-04-28,Grupo Delta,1,2
+Main list (churned/cancelled),696422182884081674,dbaruchtorres,baruch,2026-04-24,422.40 USD,Grupo Delta - Semestral,renewal,2688078,202,2,0,,0,2026-04-24,Grupo Delta - Semestral,2,3
+Main list (churned/cancelled),1024419346396762243,chiara999,Chiari,2026-04-22,422.40 USD,Grupo Delta,initial,5368762,204,2,1,abandoned 2026-10-22,0,2026-04-22,Grupo Delta,5,7
+Main list (churned/cancelled),1425476892974252175,adriaalmo,Adrian,2026-04-10,237.60 USD,Grupo Delta,initial,5291708,216,2,1,abandoned 2026-07-10,0,2026-04-10,Grupo Delta,2,4
+Main list (churned/cancelled),832626685840326666,tomas4tasm,Tomas Cuartas M,2026-04-06,422.40 USD,Grupo Delta - Semestral,renewal,2529409,221,3,0,,0,2026-04-06,Grupo Delta - Semestral,2,4
+Main list (churned/cancelled),711148084922679319,dandreug,David_08,2026-04-04,237.60 USD,Grupo Delta,renewal,3055670,222,4,0,,0,2026-04-04,Grupo Delta,1,4
+Main list (churned/cancelled),514395392004063234,waldo_trades,Waldo,2026-04-01,422.40 USD,Grupo Delta - Semestral,renewal,2504851,225,3,0,,0,2026-04-01,Grupo Delta - Semestral,4,6
+Main list (churned/cancelled),787138831747907615,carlosmestres,Carlos Mestres,2026-03-28,237.60 USD,Grupo Delta,renewal,4480951,229,4,1,abandoned 2026-06-28,0,2026-03-28,Grupo Delta,5,8
+Main list (churned/cancelled),382230289084317701,adri8569,Adri,2026-03-25,237.60 USD,Grupo Delta,renewal,4458015,232,2,0,,0,2026-03-25,Grupo Delta,1,2
+Main list (churned/cancelled),1341012129850986517,augus2608,Augusto,2026-03-25,88.00 USD,Grupo Delta - Mensual,renewal,2742827,232,2,0,,0,2026-03-25,Grupo Delta - Mensual,1,2
+Main list (churned/cancelled),1457406215519994116,cristin0681,Cristin,2026-03-20,422.40 USD,Grupo Delta,initial,5125111,237,1,0,,0,2026-03-20,Grupo Delta,1,1
+Main list (churned/cancelled),830002697171632138,dani_gakusei,Dani,2026-03-18,237.60 USD,Grupo Delta,renewal,3448188,239,3,1,abandoned 2026-06-18,0,2026-03-18,Grupo Delta,1,4
+Main list (churned/cancelled),848016142459076618,lothriena,Lothriena,2026-03-16,190.08 USD,Grupo Delta,initial,5099472,241,2,0,,0,2026-03-16,Grupo Delta,2,3
+Main list (churned/cancelled),566046836326924288,joseantoniourbina0594,Jose Antonio Urbina,2026-03-12,237.60 USD,Grupo Delta,renewal,4316886,245,2,0,,0,2026-03-12,Grupo Delta,1,2
+Main list (churned/cancelled),884885540300795914,lezaid,Lezaid,2026-03-06,422.40 USD,Grupo Delta,initial,5009921,251,9,0,,0,2026-03-06,Grupo Delta,2,10
+Main list (churned/cancelled),723245219738550303,getrux,AlbertM,2026-03-05,88.00 USD,Grupo Delta - Mensual,renewal,2527924,252,12,1,abandoned 2026-04-05,0,2026-03-05,Grupo Delta - Mensual,1,13
+Main list (churned/cancelled),889613448965668914,luneton,luneton🇲🇽,2026-03-05,88.00 USD,Grupo Delta - Mensual,renewal,2525261,252,12,1,abandoned 2026-04-05,0,2026-03-05,Grupo Delta - Mensual,1,13
+Main list (churned/cancelled),853353119635472385,bucefalo4775,Carlos,2026-03-04,88.00 USD,Grupo Delta - Mensual,renewal,2855965,253,10,0,,0,2026-03-04,Grupo Delta - Mensual,1,10
+Main list (churned/cancelled),846922822902087711,ramireznew,Axel Ramirez,2026-03-03,88.00 USD,Grupo Delta - Mensual,renewal,2515458,254,12,0,,0,2026-03-03,Grupo Delta - Mensual,1,12
+Main list (churned/cancelled),621161726347444244,tokenbro,Isaac,2026-03-02,422.40 USD,Grupo Delta,initial,4986019,255,1,0,,0,2026-03-02,Grupo Delta,1,1
+Main list (churned/cancelled),1368680005223059487,ruymanfer,Ruyman Fernández,2026-03-02,237.60 USD,Grupo Delta,initial,4985147,255,1,0,,0,2026-03-02,Grupo Delta,1,1
+Main list (churned/cancelled),1285793426184474688,marlonpuerta_,Marlon👹,2026-03-02,88.00 USD,Grupo Delta - Mensual,renewal,2642154,255,11,1,abandoned 2026-04-02,0,2026-03-02,Grupo Delta - Mensual,1,12
+Main list (churned/cancelled),1411825384219213904,cachafello,Cachafello,2026-03-01,237.60 USD,Grupo Delta,renewal,3352794,256,3,1,refunded 2026-06-01,0,2026-03-01,Grupo Delta,1,4
+Main list (churned/cancelled),1150749048786141255,pepgsx,Pepgsx,2026-03-01,237.60 USD,Grupo Delta,renewal,3355167,256,3,1,abandoned 2026-06-01,0,2026-10-14,LIVE TRADING 19 OCT. REUS,2,5
+Main list (churned/cancelled),701643560516190250,benedict1834,Ben,2026-03-01,88.00 USD,Grupo Delta - Mensual,renewal,2497523,256,12,0,,0,2026-03-01,Grupo Delta - Mensual,2,13
+Main list (churned/cancelled),783473729773502464,pabloc666,PabloC#666,2026-02-25,149.61 USD,Grupo Delta,interim,4949877,260,2,1,abandoned 2026-05-25,0,2026-02-25,Grupo Delta,1,3
+Main list (churned/cancelled),1050299814409146399,andreslopez_pro,Andrés López,2026-02-23,237.60 USD,Grupo Delta - Trimestral,renewal,2776674,262,4,0,,0,2026-02-23,Grupo Delta - Trimestral,1,4
+Main list (churned/cancelled),330969655076192256,viscoshin,simon,2026-02-20,422.40 USD,Grupo Delta,initial,4917554,265,1,0,,0,2026-02-20,Grupo Delta,1,1
+Main list (churned/cancelled),1461365398845919336,victorjdm_,Victor,2026-02-19,150.29 USD,Grupo Delta,interim,4910070,266,1,0,,0,2026-02-19,Grupo Delta,1,2
+Main list (churned/cancelled),468051612771024898,pedroz83,pedroz83,2026-02-14,422.40 USD,Grupo Delta,renewal,3108761,271,3,0,,0,2026-02-14,Grupo Delta,2,4
+Main list (churned/cancelled),1303405632619155468,flyhernikes,Luis,2026-02-12,237.60 USD,Grupo Delta,initial,4866831,273,1,1,abandoned 2026-05-12,0,2026-02-12,Grupo Delta,1,2
+Main list (churned/cancelled),668402620268019712,sancho86_,Toni,2026-02-09,88.00 USD,Grupo Delta - Mensual,renewal,2460194,276,6,1,abandoned 2026-03-07,0,2026-02-09,Grupo Delta - Mensual,2,10
+Main list (churned/cancelled),727198689222721627,nanosvq,NanoSVQ,2026-02-05,237.60 USD,Grupo Delta,initial,4825421,280,1,0,,0,2026-02-05,Grupo Delta,2,2
+Main list (churned/cancelled),1318315538362929322,a.vv.i,johan,2026-02-05,201.96 USD,Grupo Delta,initial,4824439,280,1,0,,0,2026-02-05,Grupo Delta,1,1
+Main list (churned/cancelled),1335965732311400510,mateomonroy28_29784,Mateo Monroy,2026-02-03,422.40 USD,Grupo Delta - Semestral,renewal,2181320,282,3,1,abandoned 2026-08-03,0,2026-02-03,Grupo Delta - Semestral,2,5
+Main list (churned/cancelled),716699390600937593,rlcalabria,rlcalabria,2026-02-03,237.60 USD,Grupo Delta,renewal,3874881,282,2,1,abandoned 2026-05-03,0,2026-02-03,Grupo Delta,1,3
+Main list (churned/cancelled),1433442691462463531,robertogs27,rober,2026-01-30,237.60 USD,Grupo Delta,renewal,3833740,286,2,0,,0,2026-01-30,Grupo Delta,1,2
+Main list (churned/cancelled),749129713166974988,tapon_aquel,Leon23,2026-01-14,422.40 USD,Grupo Delta,initial,4666111,302,1,1,abandoned 2026-07-14,0,2026-01-14,Grupo Delta,2,3
+Main list (churned/cancelled),357441281468792833,alejandroharb,☣H4rb☣,2026-01-13,237.60 USD,Grupo Delta,initial,4654298,304,1,0,,0,2026-01-13,Grupo Delta,1,1
+Main list (churned/cancelled),250008928333594624,josemisf,Josemisf,2026-01-11,359.04 USD,Grupo Delta,initial,4640887,305,1,1,abandoned 2026-07-11,0,2026-01-11,Grupo Delta,1,2
+Main list (churned/cancelled),1407663678249107548,enrique.cadenas,Enrique CC,2026-01-09,422.40 USD,Grupo Delta,initial,4623600,307,1,0,,0,2026-01-09,Grupo Delta,1,1
+Main list (churned/cancelled),962279918140534854,neitrader.,Neire,2026-01-08,201.96 USD,Grupo Delta,initial,4612490,308,1,0,,0,2026-01-08,Grupo Delta,1,1
+Main list (churned/cancelled),1295354701851791401,moisesgp650,Moises,2026-01-06,237.60 USD,Grupo Delta,initial,4593444,310,1,1,abandoned 2026-04-06,0,2026-01-06,Grupo Delta,1,2
+Main list (churned/cancelled),897962605044441089,n_e_o_0,N-E-O,2026-01-03,237.60 USD,Grupo Delta,initial,4557259,313,1,0,,0,2026-01-03,Grupo Delta,1,1
+Main list (churned/cancelled),1011271881153843263,ruffio3314,Ruffio®,2026-01-03,88.00 USD,Grupo Delta - Mensual,renewal,2720403,313,7,0,,0,2026-01-03,Grupo Delta - Mensual,1,7
+Main list (churned/cancelled),1356662250471030804,agfalcon_90436,AG-Falcón,2026-01-01,88.00 USD,Grupo Delta - Mensual,renewal,2504919,315,10,0,,0,2026-01-01,Grupo Delta - Mensual,1,10
+Main list (churned/cancelled),654811757394657281,redo3405,Redo,2025-12-30,237.60 USD,Grupo Delta,initial,4510298,317,1,0,,0,2025-12-30,Grupo Delta,1,1
+Main list (churned/cancelled),1341675519174901760,jmrojas_16359,Juan,2025-12-26,237.60 USD,Grupo Delta,renewal,3511246,321,2,0,,0,2025-12-26,Grupo Delta,1,2
+Main list (churned/cancelled),1023853772226695209,vidal2784,Vidal,2025-12-22,422.40 USD,Grupo Delta,initial,4425824,325,1,0,,0,2025-12-22,Grupo Delta,1,1
+Main list (churned/cancelled),1341127483214266540,tani_40144,Tani,2025-12-17,88.00 USD,Grupo Delta - Mensual,renewal,2251465,330,11,0,,0,2025-12-17,Grupo Delta - Mensual,1,11
+Main list (churned/cancelled),1016663271476047874,jacko0191,jaared01,2025-12-12,88.00 USD,Grupo Delta - Mensual,renewal,2562650,335,9,1,abandoned 2026-01-12,0,2025-12-12,Grupo Delta - Mensual,1,10
+Main list (churned/cancelled),1010430301840879687,diegommmcc,Diegommcc,2025-12-10,237.60 USD,Grupo Delta,renewal,3401376,337,2,1,abandoned 2026-03-10,0,2025-12-10,Grupo Delta,1,3
+Main list (churned/cancelled),303618756696080406,lanzaxustas,Marc P.,2025-12-02,88.00 USD,Grupo Delta - Mensual,renewal,2675866,345,8,0,,0,2025-12-02,Grupo Delta - Mensual,1,8
+Main list (churned/cancelled),789795029513928756,tim777778,Tim,2025-12-01,88.00 USD,Grupo Delta - Mensual,renewal,2833539,346,7,0,,0,2025-12-01,Grupo Delta - Mensual,1,7
+Main list (churned/cancelled),1418737430227587132,santiagog_02072,Santiago G,2025-12-01,88.00 USD,Grupo Delta - Mensual,renewal,2823097,346,7,0,,0,2025-12-01,Grupo Delta - Mensual,1,7
+Main list (churned/cancelled),692516632920195073,victorioortega,Vict,2025-11-28,237.60 USD,Grupo Delta,renewal,3337693,349,2,0,,0,2025-11-28,Grupo Delta,2,3
+Main list (churned/cancelled),776156452653367348,josuemendez.,Josué Méndez,2025-11-27,422.40 USD,Grupo Delta,initial,4149705,351,1,1,abandoned 2026-05-27,0,2025-11-27,Grupo Delta,3,4
+Main list (churned/cancelled),1120259232709742604,tonizorrilla,Toni Fox 🇪🇸,2025-11-24,237.60 USD,Grupo Delta,initial,4126666,353,1,1,abandoned 2026-02-24,0,2025-11-24,Grupo Delta,1,2
+Main list (churned/cancelled),1426998216624181509,l092856,Lucía,2025-11-23,359.04 USD,Grupo Delta,initial,4117309,354,1,0,,0,2025-11-23,Grupo Delta,1,1
+Main list (churned/cancelled),513891654575587348,carlo.a.,Carlo.A.,2025-11-17,88.00 USD,Grupo Delta - Mensual,renewal,2354699,360,4,0,,0,2025-11-17,Grupo Delta - Mensual,2,4
+Main list (churned/cancelled),451869935879192579,mr.dismal.,Julian.LC,2025-11-15,422.40 USD,Grupo Delta,initial,4018407,362,1,1,voided 2026-05-15,0,2025-11-15,Grupo Delta,3,4
+Main list (churned/cancelled),1293278638229295175,fer_classic,Fer_classic,2025-11-13,422.40 USD,Grupo Delta,initial,3991386,364,1,0,,0,2025-11-13,Grupo Delta,1,1
+Main list (churned/cancelled),1430209893855662185,mosin_ou,Mosin,2025-11-10,201.96 USD,Grupo Delta,initial,3944089,367,1,1,voided 2026-02-10,0,2025-11-10,Grupo Delta,13,4
+Main list (churned/cancelled),904996503297351700,satelite0375,TAS,2025-11-05,237.60 USD,Grupo Delta,initial,3892934,372,1,1,abandoned 2026-02-05,0,2025-11-05,Grupo Delta,1,2
+Main list (churned/cancelled),920038092474310747,yonkojuan,yonkojuan,2025-11-04,149.76 USD,Grupo Delta,interim,3879098,374,2,1,abandoned 2026-02-04,0,2025-11-04,Grupo Delta,1,3
+Main list (churned/cancelled),240155954102927360,jotalagoalonso,Jota Lago,2025-11-03,237.60 USD,Grupo Delta,initial,3872666,374,1,0,,0,2025-11-03,Grupo Delta,1,1
+Main list (churned/cancelled),982019066757808128,chepra3,Chema Pradas,2025-11-02,237.60 USD,Grupo Delta,initial,3862388,375,4,2,voided 2026-02-02,0,2025-11-02,Grupo Delta,3,8
+Main list (churned/cancelled),1283282991442956374,gelom0526,Gelom,2025-10-22,237.60 USD,Grupo Delta - Trimestral,renewal,2622122,387,3,1,abandoned 2026-01-22,0,2025-10-22,Grupo Delta - Trimestral,1,4
+Main list (churned/cancelled),780017034670112798,juan221122,juan44,2025-10-05,237.60 USD,Grupo Delta,initial,3595061,403,1,1,abandoned 2026-01-05,0,2025-10-05,Grupo Delta,1,2
+Main list (churned/cancelled),706307384087281675,nanosalc2,,2025-10-04,422.40 USD,Grupo Delta,initial,3583647,404,1,1,voided 2026-04-04,0,2025-10-04,Grupo Delta,1,2
+Main list (churned/cancelled),454938098334433310,scrillex72,Imanol,2025-09-30,201.96 USD,Grupo Delta,initial,3539484,408,1,1,voided 2025-12-30,0,2025-09-30,Grupo Delta,1,2
+Main list (churned/cancelled),855216449361412126,skyos02,Skyos,2025-09-30,237.60 USD,Grupo Delta,renewal,3029789,409,2,1,abandoned 2025-12-30,0,2025-09-30,Grupo Delta,1,3
+Main list (churned/cancelled),689912645725192209,luismc96,luismc96,2025-09-30,88.00 USD,Grupo Delta,renewal,3341680,408,2,1,abandoned 2025-10-29,0,2025-09-30,Grupo Delta,1,3
+Main list (churned/cancelled),606486079536758949,.martinezabelardo,Abelardo,2025-09-23,237.60 USD,Grupo Delta - Trimestral,renewal,2429905,415,3,0,,0,2025-09-23,Grupo Delta - Trimestral,1,3
+Main list (churned/cancelled),706618146941042728,oliv1752,Oliv,2025-09-23,88.00 USD,Grupo Delta - Mensual,renewal,2438208,415,7,0,,0,2025-09-23,Grupo Delta - Mensual,2,8
+Main list (churned/cancelled),824641170357092390,juanito1450,Juanra,2025-09-22,190.08 USD,Grupo Delta,initial,3480918,416,1,1,voided 2025-12-22,0,2025-09-22,Grupo Delta,1,2
+Main list (churned/cancelled),326468817305993219,wilber5246,Wilber,2025-09-16,237.60 USD,Grupo Delta,initial,3435862,422,1,0,,0,2025-09-16,Grupo Delta,1,1
+Main list (churned/cancelled),342255162854998016,santi_castan,Santi cm,2025-09-10,422.40 USD,Grupo Delta,initial,3398362,428,1,1,abandoned 2026-03-09,0,2025-09-10,Grupo Delta,1,2
+Main list (churned/cancelled),377762561979973642,moonwa,Kike,2025-09-07,88.00 USD,Grupo Delta - Mensual,renewal,2695869,432,5,0,,0,2025-09-07,Grupo Delta - Mensual,1,5
+Main list (churned/cancelled),1283702183086526537,rafapenu,Rafa Peñu 🇪🇸,2025-09-06,337.92 USD,Grupo Delta,initial,3384298,432,1,1,abandoned 2026-03-06,0,2025-09-06,Grupo Delta,1,2
+Main list (churned/cancelled),1148242748512665728,miguel_b567,Miguel Belisario 🇨🇱🇻🇪,2025-09-02,422.40 USD,Grupo Delta,initial,3358291,437,1,0,,0,2025-09-02,Grupo Delta,1,1
+Main list (churned/cancelled),1201502333973053593,mbosbal,Marc-bosbal,2025-09-01,422.40 USD,Grupo Delta - Semestral,renewal,2330583,437,2,1,abandoned 2026-03-01,0,2025-09-01,Grupo Delta - Semestral,1,3
+Main list (churned/cancelled),1276399358719426601,maulizmar,Maura Gamez,2025-08-22,422.40 USD,Grupo Delta - Semestral,renewal,2285711,447,2,1,abandoned 2026-02-22,0,2025-08-22,Grupo Delta - Semestral,1,3
+Main list (churned/cancelled),923510431056809984,kike147_,kike147,2025-08-16,422.40 USD,Grupo Delta,initial,3275996,453,1,0,,0,2025-08-16,Grupo Delta,1,1
+Main list (churned/cancelled),1134061748719206451,pepfuster,Pep Fuster,2025-08-13,237.60 USD,Grupo Delta,initial,3259847,456,1,0,,0,2025-08-13,Grupo Delta,1,1
+Main list (churned/cancelled),1405187394294124565,juliocghr,julioG,2025-08-01,237.60 USD,Grupo Delta,initial,3201014,468,1,0,,0,2025-08-01,Grupo Delta,2,2
+Main list (churned/cancelled),1392915704436752598,cleofe69,Cleofe,2025-07-10,422.40 USD,Grupo Delta,initial,3090358,490,1,1,abandoned 2026-01-10,0,2025-07-10,Grupo Delta,1,2
+Unclear group,905871062636564501,.hector1985,Hector Leon,,,,,,,0,0,,0,,,0,0
+Unclear group,835225024562593832,1joseroldan,Jose Manuel,,,,,,,0,0,,0,,,0,0
+Unclear group,517767181228834838,anon12343732,anon1234,,,,,,,0,0,,0,,,15,1
+Unclear group,308746351049441281,bernardokostich,Bernardo Kostich,,,,,,,0,0,,0,,,0,0
+Unclear group,1224708870346248274,carlos_09636_30309,Carlos Ahumada,,,,,,,0,0,,0,2026-10-11,Houston | Cómo Aprovechar las Small Caps ahora SIN el PDT Rule haciendo Day Trading (Español),1,1
+Unclear group,1544334128378290288,charaliux,Charlie Camarena,,,,,,,0,0,,0,,,0,0
+Unclear group,1154092665017745452,dadas_ar,Daniel,,,,,,,0,0,,0,2025-02-14,FASE 3 - Buenos Aires 2025,5,5
+Unclear group,1126197018096848907,danito.23m,Danny,,,,,,,0,0,,0,,,0,0
+Unclear group,888176364413386753,diegoavila8512,Diego Avila,,,,,,,0,0,,0,,,0,0
+Unclear group,1544351431710998541,fmarloza,Fer Marloza,,,,,,,0,0,,0,,,0,0
+Unclear group,1544350774732128288,franciscogil1,Paco,,,,,,,0,0,,0,,,0,0
+Unclear group,769400633832767498,gabriel_blancocpa,Gabriel Blanco,,,,,,,0,0,,0,,,0,0
+Unclear group,1260678736529854639,geri.perez.aceves,Gerardo Perez,,,,,,,0,0,,0,,,0,0
+Unclear group,525690917223399443,haiboy6425,Hely Saul Montiel,,,,,,,0,0,,0,,,0,0
+Unclear group,1330602098403840053,isaacoliva_17211,Isaac Oliva,,,,,,,0,0,,0,2025-05-26,TICKET - Madrid 2025,1,1
+Unclear group,1129119752959307846,ismaeltd_,Ismael Sevilla,,,,,,,0,0,,0,,,0,0
+Unclear group,714312692034437160,jacoper.,Kevin Urbina,,,,,,,0,0,,0,2025-03-03,TICKET - Madrid 2025,1,1
+Unclear group,820653951795068930,johntejada,JTS,,,,,,,0,0,,0,,,0,0
+Unclear group,1347202161049604169,josecarlos08700,jose carlos,,,,,,,0,0,,0,,,0,0
+Unclear group,804051326656839710,juanan1149,Juan Pradas,,,,,,,0,0,,0,,,0,0
+Unclear group,1327719786490232933,julencf_79154,Julen,,,,,,,0,0,,0,2025-03-22,TICKET - Madrid 2025,1,1
+Unclear group,872179068240535552,marioivanoa,Mario Ivan OA,,,,,,,0,0,,0,,,0,0
+Unclear group,1318275848981450752,miguelyasmanymayorrios,Miguel Mayor,,,,,,,0,0,,0,,,0,0
+Unclear group,1544364514244562998,octaviob0812,Octavio B,,,,,,,0,0,,0,,,0,0
+Unclear group,720107982976843827,paisa6396,Luis Cardona,,,,,,,0,0,,0,,,0,0
+Unclear group,1220422704448929854,rafaelgervilla_31947,Rafael Gervilla,,,,,,,0,0,,0,,,0,0
+Unclear group,581929866627121363,robert.torres,Robert Torres,,,,,,,0,0,,0,2025-03-03,TICKET - Madrid 2025,1,1
+Unclear group,928336427077472276,tico231043,Angel Pardo,,,,,,,0,0,,0,,,0,0
+Unclear group,527576098205335573,xjowel_11,Joel Navarro,,,,,,,0,0,,0,2026-10-14,LIVE TRADING 19 OCT. REUS,1,1
+Unclear group,808075208640299040,.anthony.b,Anthony Dominguez 🇻🇪,,,,,,,0,0,,0,,,0,0
+Unclear group,833783900949053451,bm_40867,BM_4,,,,,,,0,0,,0,,,0,0
+Unclear group,1247552636266348671,cute_eagle_67174,Pablo 🇵🇾,,,,,,,0,0,,0,,,0,0
+Unclear group,845420496829022228,davidtocuyo,David Tocuyo,,,,,,,0,0,,0,,,0,0
+Unclear group,1544375452037283973,eduardob0493_45367,Eduardo B,,,,,,,0,0,,0,,,0,0
+Unclear group,677095552462225429,iangxrcia,Ían,,,,,,,0,0,,0,,,0,0
+Unclear group,376930704858152972,ivannator1900,Carlos Ivan,,,,,,,0,0,,0,,,0,0
+Unclear group,1186755844092739594,johann0568,Johann,,,,,,,0,0,,0,,,0,0
+Unclear group,514216752452993035,jpstreet,JP👾,,,,,,,0,0,,0,,,0,0
+Unclear group,236973333302870016,ktwop,KTWOP,,,,,,,0,0,,0,,,0,0
+Unclear group,815612441089933343,marius2112.,Marius2112,,,,,,,0,0,,0,,,0,0
+Unclear group,1532240977018880031,maurici027,Mauricio,,,,,,,0,0,,0,,,0,0
+Unclear group,1300540118284636223,milo.at12,Camilo Alvarado,,,,,,,0,0,,0,,,0,0
+Unclear group,1131324536030236801,mysterious_wolf_52282,Javier P,,,,,,,0,0,,0,,,0,0
+Unclear group,1301574028435259485,nicodavidolaya,alex olaya,,,,,,,0,0,,0,,,0,0
+Unclear group,1435344371854737541,peg09_11265,peg09,,,,,,,0,0,,0,,,0,0
+Unclear group,1346832077710032910,ricktrader33,Rick99,,,,,,,0,0,,0,,,0,0
+Unclear group,804654271521882112,thor1789,thor1789,,,,,,,0,0,,0,,,0,0
+Unclear group,1554859399351107687,trading_lab_esp,TradingLab - Antonio,,,,,,,0,0,,0,,,0,0

@@ -1,0 +1,47 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "stc-front",
+      "runtimeExecutable": "yarn",
+      "runtimeArgs": [
+        "dev"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "stc-payments",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/sunny/Projects/stc-payments",
+        "run",
+        "dev"
+      ],
+      "port": 3002
+    },
+    {
+      "name": "stc-billing",
+      "runtimeExecutable": "yarn",
+      "runtimeArgs": [
+        "--cwd",
+        "/Users/sunny/Projects/stc-billing",
+        "dev"
+      ],
+      "port": 3003
+    },
+    {
+      "name": "stc-front-prod",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "--env-file=.env",
+        ".output/server/index.mjs"
+      ],
+      "env": {
+        "PORT": "3100",
+        "HOST": "127.0.0.1"
+      },
+      "port": 3100
+    }
+  ]
+}
